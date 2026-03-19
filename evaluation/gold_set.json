@@ -1,0 +1,79 @@
+{
+  "description": "Gold-standard annotations for SB 543 vs Mountain View CA municipal code. Manually derived from bill text and ordinance analysis.",
+  "bill": "SB 543",
+  "municipality": "Mountain View, CA",
+  "annotations": [
+    {
+      "provision_id": "SB543_SEC7",
+      "section_id": "SEC_8.18.05",
+      "label": "HARD_CONFLICT",
+      "reasoning": "SB 543 Section 7(c)(1) explicitly prohibits local agencies from imposing impact fees on ADUs of 750 sqft or less. Mountain View SEC 8.18.05 requires all applicable fees per the master fee schedule for ADU applications, with no exemption for small units. Direct measurable contradiction."
+    },
+    {
+      "provision_id": "SB543_SEC3",
+      "section_id": "SEC_8.18.05",
+      "label": "HARD_CONFLICT",
+      "reasoning": "SB 543 Section 3 mandates ministerial review with a 15-business-day cap. Mountain View SEC 8.18.05 imposes discretionary review with a 60-day timeline. Both the review type (ministerial vs discretionary) and the timeline (15 vs 60 days) directly conflict."
+    },
+    {
+      "provision_id": "SB543_SEC6",
+      "section_id": "SEC_8.40.15",
+      "label": "HARD_CONFLICT",
+      "reasoning": "SB 543 Section 6(d) exempts ADUs within existing structures from fire sprinkler requirements. Mountain View SEC 8.40.15 requires fire sprinklers for all new dwelling units without an ADU-specific exemption. Direct contradiction on sprinkler mandate."
+    },
+    {
+      "provision_id": "SB543_SEC5",
+      "section_id": "SEC_36.12.80",
+      "label": "SOFT_CONFLICT",
+      "reasoning": "SB 543 Section 5 caps ADU height at 16 feet for detached units. Mountain View SEC 36.12.80 allows up to 25 feet generally. While the code is more permissive (not a direct contradiction), the bill's cap creates a new ceiling that the code doesn't acknowledge, meaning the code's broader allowance could mislead applicants."
+    },
+    {
+      "provision_id": "SB543_SEC5",
+      "section_id": "SEC_36.12.80",
+      "label": "PARTIAL_COMPLIANCE",
+      "reasoning": "Mountain View SEC 36.12.80 addresses setbacks with four-foot requirement which aligns with SB 543 Section 5(b)(3). However, the code doesn't specifically address the bill's ADU-specific setback rules versus general residential setbacks."
+    },
+    {
+      "provision_id": "SB543_SEC7",
+      "section_id": "SEC_36.12.95",
+      "label": "FULL_COMPLIANCE",
+      "reasoning": "SB 543 Section 7 addresses fees. Mountain View SEC 36.12.95 addresses parking exceptions for transit-accessible ADU locations. These address different regulatory domains with no overlap or contradiction."
+    },
+    {
+      "provision_id": "SB543_SEC6",
+      "section_id": "SEC_36.12.95",
+      "label": "FULL_COMPLIANCE",
+      "reasoning": "SB 543 Section 6 addresses building standards for ADUs. SEC 36.12.95 addresses parking exceptions. No overlap in regulatory requirements."
+    },
+    {
+      "provision_id": "SB543_SEC3",
+      "section_id": "SEC_36.12.80",
+      "label": "SOFT_CONFLICT",
+      "reasoning": "SB 543 Section 3 requires ministerial (non-discretionary) review for ADUs. While SEC 36.12.80 primarily addresses dimensional standards, its provisions may require discretionary review for variances, creating a procedural barrier that effectively blocks the bill's streamlined approval process."
+    },
+    {
+      "provision_id": "SB543_SEC7",
+      "section_id": "SEC_8.18.05",
+      "label": "HARD_CONFLICT",
+      "reasoning": "SB 543 Section 7(c)(2) prohibits local agencies from imposing connection or capacity fees on ADUs within existing structures. SEC 8.18.05's master fee schedule includes such fees without ADU-specific exemptions."
+    },
+    {
+      "provision_id": "SB543_SEC6",
+      "section_id": "SEC_36.12.80",
+      "label": "PARTIAL_COMPLIANCE",
+      "reasoning": "SB 543 Section 6 sets specific dimensional standards for ADUs. SEC 36.12.80 addresses height and setbacks but may not fully incorporate all of the bill's specific ADU dimensional requirements."
+    },
+    {
+      "provision_id": "SB543_SEC5",
+      "section_id": "SEC_36.12.95",
+      "label": "FULL_COMPLIANCE",
+      "reasoning": "SB 543 Section 5 addresses ADU size and dimensional standards. SEC 36.12.95 addresses parking exceptions for transit areas. No regulatory overlap or conflict."
+    },
+    {
+      "provision_id": "SB543_SEC3",
+      "section_id": "SEC_36.12.95",
+      "label": "FULL_COMPLIANCE",
+      "reasoning": "SB 543 Section 3 mandates ministerial review. SEC 36.12.95 addresses parking. Different regulatory domains, no conflict."
+    }
+  ]
+}
