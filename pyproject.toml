@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "legislaide"
+version = "1.0.0"
+description = "KG-enhanced compliance detection: SB 543 vs Mountain View municipal code"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Yash Venkatesh"},
+]
+
+dependencies = [
+    "pandas>=2.0.0",
+    "openpyxl>=3.1.0",
+    "anthropic>=0.25.0",
+    "openai>=1.12.0",
+    "rank_bm25>=0.2.2",
+    "faiss-cpu>=1.7.4",
+    "sentence-transformers>=2.2.0",
+    "networkx>=3.1",
+    "python-dotenv>=1.0.0",
+    "Levenshtein>=0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.3.0",
+    "mypy>=1.8.0",
+]
+viz = [
+    "matplotlib>=3.7.0",
+    "pyvis>=0.3.0",
+]
+
+[project.scripts]
+legislaide = "src.main:main"
+
+[tool.setuptools.packages.find]
+include = ["src*", "config*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "api: tests requiring external API calls (Anthropic/OpenAI)",
+    "tmux: tests requiring tmux installed",
+    "slow: long-running tests",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
