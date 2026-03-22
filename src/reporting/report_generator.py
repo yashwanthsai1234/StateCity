@@ -6,7 +6,7 @@ from datetime import date
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from config.settings import CLASSIFICATION_LABELS, REPORT_DIR
+from config.settings import CLASSIFICATION_LABELS, RESULTS_DIR
 
 logger = logging.getLogger(__name__)
 
@@ -46,7 +46,7 @@ class ReportGenerator:
 
         Args:
             verdicts: List of verdict dicts from NLI classifier
-            output_path: Where to write the JSON report (default: REPORT_DIR)
+            output_path: Where to write the JSON report (default: RESULTS_DIR)
             total_cost: Estimated total API cost
             executive_summary: Optional LLM-generated summary
 
@@ -54,7 +54,7 @@ class ReportGenerator:
             The report dict
         """
         if output_path is None:
-            output_path = REPORT_DIR / "compliance_report.json"
+            output_path = RESULTS_DIR / "compliance_report.json"
 
         # Sort by severity (conflicts first)
         sorted_verdicts = sorted(
@@ -123,7 +123,7 @@ class ReportGenerator:
         bill_provision = {
             "ref": verdict.get("bill_ref", prov_id),
             "text": verdict.get("provision_text", ""),
-            "type": provision_obj.type if provision_obj else "",
+            "type": getattr(provision_obj, "type", "") if provision_obj else "",
         }
         if provision_obj and not bill_provision["text"]:
             bill_provision["text"] = provision_obj.text
@@ -132,15 +132,15 @@ class ReportGenerator:
             "ref": verdict.get("code_ref", sec_id),
             "title": verdict.get("section_title", ""),
             "text": verdict.get("section_text", ""),
-            "url": section_obj.url if section_obj else "",
+            "url": getattr(section_obj, "url", "") if section_obj else "",
         }
         if section_obj:
             if not code_section["title"]:
-                code_section["title"] = section_obj.title
+                code_section["title"] = getattr(section_obj, "title", "")
             if not code_section["text"]:
-                code_section["text"] = section_obj.content
+                code_section["text"] = getattr(section_obj, "content", "")
             if not code_section["url"]:
-                code_section["url"] = section_obj.url
+                code_section["url"] = getattr(section_obj, "url", "")
 
         # Build KG evidence
         bill_triples = verdict.get("bill_triples", [])

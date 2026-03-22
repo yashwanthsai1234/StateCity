@@ -1,0 +1,425 @@
+SB-543 — ACCESSORY DWELLING UNITS AND JUNIOR ACCESSORY DWELLING UNITS
+Chapter 520, Statutes of 2025
+Approved by Governor October 10, 2025
+Filed with Secretary of State October 10, 2025
+
+An act to amend Sections 66311, 66313, 66317, 66320, 66321, 66323, and 66335 of,
+to amend and renumber Sections 66324, 66327, and 66332 of, and to add Sections
+66333.5, 66335.5, and 66339.5 to, the Government Code, relating to land use.
+
+================================================================================
+SECTION 1 — Government Code Section 66311
+================================================================================
+
+Legislature intends that ADU or JADU ordinances provide for creation of these
+units such that provisions regarding unit size, parking, fees, and requirements
+"are not so arbitrary, excessive, or burdensome so as to unreasonably restrict
+the ability" of homeowners to create them in authorized zones.
+
+================================================================================
+SECTION 2 — Government Code Section 66313 (Definitions)
+================================================================================
+
+(a) "Accessory dwelling unit" means attached or detached residential dwelling
+providing independent living facilities on a lot with proposed or existing
+primary residence. Includes permanent provisions for living, sleeping, eating,
+cooking, sanitation on same parcel as single-family or multifamily dwelling.
+Also includes efficiency units and manufactured homes as defined in Health and
+Safety Code Section 18007.
+
+(b) "Accessory structure" means structure accessory and incidental to dwelling
+on same lot.
+
+(c) "Efficiency unit" has same meaning as defined in Health and Safety Code
+Section 17958.1.
+
+(d) "Junior accessory dwelling unit" means unit of no more than 500 square feet
+of interior livable space contained entirely within single-family residence. May
+include separate sanitation facilities or share with existing structure.
+
+(e) "Livable space" means space in dwelling intended for human habitation,
+including living, sleeping, eating, cooking, sanitation.
+
+(f) "Living area" means interior habitable area of dwelling unit including
+basements and attics, but excludes garage or accessory structure.
+
+(g) "Local agency" means city, county, or city and county, whether general law
+or chartered.
+
+(h) "Nonconforming zoning condition" means physical improvement not conforming
+to current zoning standards.
+
+(i) "Objective standards" means standards involving no personal or subjective
+judgment by public official and uniformly verifiable by external and uniform
+benchmark or criterion.
+
+(j) "Passageway" means unobstructed pathway open to sky extending from street
+to one entrance of ADU.
+
+(k) "Permitting agency" means any entity involved in permit review for ADU or
+JADU with no substitute, including planning departments, building departments,
+utilities, and special districts.
+
+(l) "Proposed dwelling" means dwelling subject of permit application meeting
+permitting requirements.
+
+(m) "Public transit" means location including bus stop or train station where
+public accesses buses, trains, subways, and other fixed-route transportation
+charging set fares available to public.
+
+(n) "Tandem parking" means two or more automobiles parked on driveway or other
+location on lot lined up behind one another.
+
+================================================================================
+SECTION 3 — Government Code Section 66317 (ADU Permit Process)
+================================================================================
+
+(a)(1) Permit application for ADU considered and approved ministerially without
+discretionary review or hearing, notwithstanding Sections 65901, 65906, or local
+ordinance regulating variance or special use permit issuance.
+
+(a)(2)(A) Permitting agency shall determine whether application is complete and
+provide written notice not later than 15 business days after receiving
+application.
+
+(a)(2)(B) If incomplete, permitting agency provides list of incomplete items and
+description of completion method with written notice.
+
+(a)(2)(C) After receiving incomplete notice, applicant may cure and address
+incomplete items.
+
+(a)(2)(D) On resubmission review, permitting agency shall not require items not
+included in original incomplete list.
+
+(a)(2)(E) If applicant resubmits, permitting agency determines whether
+additional application remedies all incomplete items. Subject to same timelines
+and requirements as original.
+
+(a)(2)(F) If permitting agency fails timely determination, application shall be
+deemed complete.
+
+(a)(3) Permitting agency shall approve or deny completed ADU application within
+60 days if existing dwelling on lot. If ADU application submitted with new
+dwelling application, agency may delay ADU approval until new dwelling decision,
+but ADU application considered ministerially. If applicant requests delay,
+60-day period tolled. If not approved/denied within 60 days, deemed approved.
+Local agency may charge fee reimbursing implementation costs.
+
+(b) If permitting agency denies ADU application, shall return written full
+comment set with defective items list and remediation description within
+specified timeframe.
+
+(c) "No local ordinance, policy, or regulation, other than an accessory
+dwelling unit ordinance consistent with this article shall be the basis for
+the delay or denial of a building permit or a use permit under this section."
+
+(d)(1) If application determined incomplete or denied, permitting agency
+provides appeal process to governing body or director. City or county provides
+appeal right to governing body or planning commission or both.
+
+(d)(2) Permitting agency provides final written determination not later than 60
+business days after appeal receipt. Appeal to both planning commission and
+governing body does not extend 60-business-day period.
+
+================================================================================
+SECTION 4 — Government Code Section 66320
+================================================================================
+
+When local agency without ADU ordinance per Section 66314 receives ADU permit
+application, shall approve or disapprove ministerially without discretionary
+review per Section 66317.
+
+================================================================================
+SECTION 5 — Government Code Section 66321 (Size and Height Standards)
+================================================================================
+
+(a) Subject to subdivision (b), local agency may establish minimum and maximum
+unit size requirements for attached and detached ADUs.
+
+(b) Local agency shall not establish by ordinance:
+
+(b)(1) Minimum square footage requirement prohibiting efficiency unit.
+
+(b)(2) Maximum square footage requirement less than:
+  (A) 850 square feet interior livable space; OR
+  (B) 1,000 square feet interior livable space for ADU providing more than one
+      bedroom.
+
+(b)(3) Any zoning clearance requirement, separate zoning review, minimum or
+maximum size, size based on percentage of proposed or existing primary dwelling,
+or lot coverage, floor area ratio, open space, front setback, minimum lot size
+limits, for attached or detached dwellings not permitting ADU with at least 800
+square feet of interior livable space and with four-foot side and rear yard
+setbacks to be constructed complying with all other local development standards.
+
+(b)(4) Height limitation not allowing:
+  (A) 16 feet for detached ADU on lot with existing or proposed single-family
+      or multifamily dwelling;
+  (B) 18 feet for detached ADU within one-half mile walking distance of major
+      transit stop or high-quality transit corridor, plus additional two feet
+      for roof pitch aligned with primary dwelling;
+  (C) 18 feet for detached ADU on lot with existing or proposed multifamily,
+      multistory dwelling;
+  (D) 25 feet or local zoning height limitation for primary dwelling (whichever
+      lower) for ADU attached to primary dwelling, not exceeding two stories.
+
+================================================================================
+SECTION 6 — Government Code Section 66323 (Ministerial Approval Standards)
+================================================================================
+
+(a) Local agency shall ministerially approve building permit application within
+residential or mixed-use zone for any combination of following units:
+
+(a)(1) One ADU and one JADU per lot with proposed or existing single-family
+dwelling if:
+  (A) Unit within proposed or existing space of single-family dwelling or
+      accessory structure with expansion not exceeding 150 square feet beyond
+      existing accessory structure physical dimensions, limited to ingress/
+      egress accommodation;
+  (B) Space has exterior access from proposed or existing single-family
+      dwelling;
+  (C) Side and rear setbacks sufficient for fire and safety;
+  (D) JADU complies with Article 3 requirements (Section 66333 onward).
+
+(a)(2) One detached, new construction ADU not exceeding four-foot side and rear
+yard setbacks for lot with proposed or existing single-family dwelling. Local
+agency may impose:
+  (A) Total floor area limitation not exceeding 800 square feet livable space;
+  (B) Height limitation per Section 66321(b)(4)(A), (B), or (C) as applicable.
+
+(a)(3)(A) Multiple ADUs within existing multifamily dwelling portions not used
+as livable space, including storage rooms, boiler rooms, passageways, attics,
+basements, garages, if each unit complies with state building standards for
+dwellings.
+
+(a)(3)(B) Local agency allows at least one ADU within existing multifamily
+dwelling and allows up to 25 percent of existing multifamily dwelling units.
+
+(a)(4)(A)(i) Multiple ADUs not exceeding number specified in clause (ii) or
+(iii) located on lot with existing or proposed multifamily dwelling, detached
+from that dwelling, subject to height limitation per Section 66321(b)(4)(A),
+(B), or (C) as applicable, and rear yard and side setbacks of no more than four
+feet.
+
+(a)(4)(A)(ii) On lot with existing multifamily dwelling, not more than eight
+detached ADUs. Number shall not exceed existing units on lot.
+
+(a)(4)(A)(iii) On lot with proposed multifamily dwelling, not more than two
+detached ADUs.
+
+(a)(4)(B) If existing multifamily dwelling has rear or side setback less than
+four feet, local agency shall not require existing multifamily dwelling
+modification as permit approval condition.
+
+(b) Local agency shall not impose objective development or design standards not
+authorized by this section on any unit meeting requirements of paragraphs (1)
+through (4).
+
+(c) Local agency shall not require nonconforming zoning condition correction as
+ministerial approval permit condition.
+
+(d) "The installation of fire sprinklers shall not be required in an accessory
+dwelling unit or a junior accessory dwelling unit if sprinklers are not required
+for the primary residence." Construction shall not trigger primary dwelling
+sprinkler requirement.
+
+(e) Local agency requires ADU rental for term longer than 30 days.
+
+(f) Local agency may require percolation test completed within last five years,
+or if recertified, within last 10 years, for ADU connected to onsite wastewater
+treatment system.
+
+================================================================================
+SECTION 7 — Government Code Section 66311.5 (formerly 66324) (Fees)
+================================================================================
+
+(a) Fees for ADU or JADU construction determined per Chapter 5 (Section 66000
+onward) and Chapter 7 (Section 66012 onward).
+
+(b) ADU or JADU not considered new residential use by local agency, special
+district, or water corporation for calculating utility connection fees or
+capacity charges, unless constructed with new single-family dwelling.
+
+(c)(1) Local agency, special district, or water corporation shall not impose
+impact fee on ADU with 750 square feet interior livable space or less or JADU
+with 500 square feet interior livable space or less. Impact fees for ADU
+exceeding 750 square feet charged proportionately to primary dwelling square
+footage.
+
+(c)(2) "Impact fee" means "fee" as defined in Government Code Section 66000(b),
+including Section 66477 fees. Does not include connection or capacity charges.
+
+(c)(3) ADU or JADU containing less than 500 square feet interior livable space
+does not increase assessable space by 500 square feet under Education Code
+Section 17620.
+
+(d) For ADU or JADU described in Section 66323(a)(1), local agency, special
+district, or water corporation shall not require new or separate utility
+connection or related fee or capacity charge, unless constructed with new
+single-family dwelling or upon separate ADU conveyance per Section 66342.
+
+(e) For ADU not described in Section 66323(a)(1), local agency, special
+district, or water corporation may require new or separate utility connection.
+Consistent with Section 66013, connection subject to fee or capacity charge
+proportionate to ADU burden based on square feet or drainage fixture unit values
+per Uniform Plumbing Code. Fee shall not exceed reasonable service provision
+cost.
+
+================================================================================
+SECTION 8 — Government Code Section 66313.5 (formerly 66327)
+================================================================================
+
+Department may review, adopt, amend, or repeal guidelines implementing uniform
+standards or criteria supplementing or clarifying terms, references, and
+standards in this chapter. Guidelines not subject to Chapter 3.5 (Section 11340
+onward) of Part 1 of Division 3 of Title 2.
+
+================================================================================
+SECTION 9 — Government Code Section 66311.7 (formerly 66332) (Unpermitted Units)
+================================================================================
+
+(a) Notwithstanding other law and except as provided in subdivision (b), local
+agency shall not deny permit for unpermitted ADU or JADU constructed before
+January 1, 2020, due to:
+  (1) Violation of building standards per Health and Safety Code Article 1
+      (Section 17960 onward) of Chapter 5 of Part 1.5 of Division 13;
+  (2) Noncompliance with this article or Article 3 (Section 66333 onward) or
+      local ordinance regulating ADUs or JADUs.
+
+(b) Notwithstanding subdivision (a), local agency may deny permit if finding
+that correcting violation necessary to comply with Health and Safety Code
+Section 17920.3 standards.
+
+(c) Section does not apply to building deemed substandard per Health and Safety
+Code Section 17920.3.
+
+(d) Local agency informs public about section provisions through permit
+checklists and internet website including:
+  (1) Checklist of Health and Safety Code Section 17920.3 conditions deeming
+      building substandard;
+  (2) Information that homeowners may obtain confidential third-party code
+      inspection from licensed contractor before permit application.
+
+(e) Homeowner applying for previously unpermitted ADU or JADU constructed before
+January 1, 2020, not required to pay impact fees or connection or capacity
+charges except when utility infrastructure required to comply with Health and
+Safety Code Section 17920.3 and fee authorized by Section 66311.5(e).
+
+(f) Subject to subdivision (c), upon receiving previously unpermitted ADU or
+JADU permit application constructed before January 1, 2020, local agency
+inspector may inspect for health and safety compliance and provide
+recommendations. If noncompliance found, local agency shall not penalize
+applicant and shall approve necessary permits correcting noncompliance.
+
+================================================================================
+SECTION 10 — Government Code Section 66333.5 (Department Oversight)
+================================================================================
+
+(a) Local agency shall submit JADU ordinance copy to Department of Housing and
+Community Development within 60 days after adoption. After adoption, department
+may submit written findings regarding ordinance compliance with this article.
+
+(b)(1) If department finds ordinance noncompliance, shall notify local agency
+providing reasonable time, no longer than 30 days, to respond before other
+action authorized by this article.
+
+(b)(2) Local agency shall consider department findings and:
+  (A) Amend ordinance to comply with this article; OR
+  (B) Adopt ordinance without changes including resolution findings explaining
+      why ordinance complies despite department findings.
+
+(c)(1) If local agency does not amend ordinance responding to department
+findings or does not adopt resolution with findings addressing department
+findings, department shall notify local agency and may notify Attorney General
+of state law violation.
+
+(c)(2) Before notifying Attorney General, department may consider whether local
+agency adopted compliant ordinance between January 1, 2017 and January 1, 2020.
+
+(d) If local agency fails submitting ordinance within 60 days or fails
+responding to department findings within 30 days, "that ordinance shall be null
+and void." Local agency shall apply standards established in this article for
+JADU approval, unless and until adopting compliant ordinance.
+
+================================================================================
+SECTION 11 — Government Code Section 66335 (JADU Permit Process)
+================================================================================
+
+(a)(1) JADU permit application considered ministerially without discretionary
+review or hearing, notwithstanding Sections 65901, 65906, or local ordinance
+regulating variance or special use permit issuance.
+
+(a)(2)(A) Permitting agency determines whether application is complete and
+provides written notice not later than 15 business days after receiving
+application.
+
+(a)(2)(B) If incomplete, permitting agency provides incomplete items list and
+completion description with written notice.
+
+(a)(2)(C) After receiving incomplete notice, applicant may cure and address
+incomplete items.
+
+(a)(2)(D) On resubmission review, permitting agency shall not require items not
+in original incomplete list.
+
+(a)(2)(E) If applicant resubmits, permitting agency determines whether
+additional application remedies all incomplete items, subject to same timelines
+and requirements.
+
+(a)(2)(F) If permitting agency fails timely determination, application deemed
+complete.
+
+(a)(3) Permitting agency approves or denies completed JADU application within 60
+days if existing single-family dwelling on lot.
+
+(a)(4) If JADU application submitted with new single-family dwelling
+application, permitting agency may delay JADU approval until new dwelling
+decision, but JADU application still considered ministerially without
+discretionary review or hearing.
+
+(a)(5) If applicant requests delay, 60-day period tolled for delay period.
+
+(b) If permitting agency denies JADU application, shall return written full
+comment set with defective items list and remediation description within
+specified timeframe.
+
+(c) Local agency may charge fee reimbursing permit issuance costs.
+
+(d) "No local ordinance, policy, or regulation, other than a junior accessory
+dwelling unit ordinance consistent with this article, shall be the basis for
+the delay or denial of a building permit or a use permit under this section."
+
+(e)(1) If application determined incomplete or denied, permitting agency
+provides appeal process to governing body or director. City or county provides
+appeal right to governing body or planning commission or both.
+
+(e)(2) Permitting agency provides final written determination not later than 60
+business days after appeal receipt. Appeal to both planning commission and
+governing body does not extend 60-business-day period.
+
+================================================================================
+SECTION 12 — Government Code Section 66335.5
+================================================================================
+
+When local agency without JADU ordinance per Section 66333 receives JADU permit
+application, shall approve or disapprove ministerially without discretionary
+review per Section 66335.
+
+================================================================================
+SECTION 13 — Government Code Section 66339.5 (Preemption)
+================================================================================
+
+(a) Except as provided in subdivision (b), this article supersedes conflicting
+local ordinance.
+
+(b) Article does not limit local agency authority adopting less restrictive JADU
+creation requirements.
+
+================================================================================
+SECTION 14 — No Reimbursement
+================================================================================
+
+No reimbursement required by this act per California Constitution Article XIII B
+Section 6 because local agency or school district has authority levying service
+charges, fees, or assessments sufficient for mandated program or service level
+within Government Code Section 17556 meaning.

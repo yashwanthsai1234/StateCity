@@ -24,6 +24,9 @@ LEGAL_RELATIONS = frozenset([
 ])
 
 # ── Opposing relation pairs (for conflict pre-detection) ─────────────────────
+# Maps a relation to the set of relations that oppose it.
+# EXEMPTS↔REQUIRES is handled explicitly in conflict_detector.py (Check 3),
+# so we keep REQUIRES→PROHIBITS here (can't have two dict values for one key).
 OPPOSING_RELATIONS = {
     REQUIRES: PROHIBITS,
     PROHIBITS: REQUIRES,

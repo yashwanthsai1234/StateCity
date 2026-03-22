@@ -13,9 +13,7 @@ import pytest
 # Ensure project root is on sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.parsers.municipal_parser import parse_municipal_code
-from src.parsers.bill_parser import parse_bill
-from src.parsers.models import MunicipalSection, BillProvision
+from src.parsers import parse_municipal_code, parse_bill, MunicipalSection, BillProvision
 from config.settings import MUNICIPAL_CODE_PATH, BILL_PATH
 
 

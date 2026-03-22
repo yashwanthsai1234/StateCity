@@ -13,13 +13,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.parsers.municipal_parser import parse_municipal_code
-from src.parsers.bill_parser import parse_bill
-from src.parsers.models import MunicipalSection
-from src.retrieval.bm25_retriever import BM25Retriever
-from src.retrieval.kg_retriever import KGRetriever
-from src.retrieval.rrf_fusion import reciprocal_rank_fusion
-from src.knowledge_graph.graph_builder import KnowledgeGraphBuilder
+from src.parsers import parse_municipal_code, parse_bill, MunicipalSection
+from src.retrieval import BM25Retriever, KGRetriever, reciprocal_rank_fusion
+from src.knowledge_graph import KnowledgeGraphBuilder
 from config.settings import MUNICIPAL_CODE_PATH, BILL_PATH
 
 HAS_OPENAI_KEY = bool(os.getenv("OPENAI_API_KEY"))
@@ -86,15 +82,15 @@ def test_t1_bm25_retriever(bm25_retriever):
 
 @pytest.mark.api
 @pytest.mark.skipif(not HAS_OPENAI_KEY, reason="OPENAI_API_KEY not set")
-def test_t2_dense_retriever(municipal_sections):
-    from src.retrieval.dense_retriever import DenseRetriever
+def test_t2_dense_retriever(municipal_sections, tmp_path):
+    from src.retrieval import DenseRetriever
 
     # Use a small subset for testing (avoids embedding all 2900 sections)
     subset = municipal_sections[:100]
     ids = [s.id for s in subset]
     texts = [s.content for s in subset]
 
-    retriever = DenseRetriever(ids, texts, cache_dir=Path("/tmp/legislaide_test_cache"))
+    retriever = DenseRetriever(ids, texts, cache_dir=tmp_path / "legislaide_test_cache")
     results = retriever.query("impact fees accessory dwelling unit", top_n=20)
     assert len(results) == 20
     assert all(isinstance(score, float) for _, score in results)
@@ -156,7 +152,7 @@ def test_t5_bm25_sprinkler(bm25_retriever):
 
 @pytest.mark.slow
 def test_t6_cross_encoder_reranker(sample_graph):
-    from src.retrieval.cross_encoder_reranker import CrossEncoderReranker
+    from src.retrieval import CrossEncoderReranker
 
     reranker = CrossEncoderReranker(graph=sample_graph.graph)
 
@@ -190,7 +186,7 @@ def test_t6_cross_encoder_reranker(sample_graph):
 
 @pytest.mark.slow
 def test_t7_graph_proximity_boost(sample_graph):
-    from src.retrieval.cross_encoder_reranker import CrossEncoderReranker
+    from src.retrieval import CrossEncoderReranker
 
     reranker = CrossEncoderReranker(graph=sample_graph.graph)
 
@@ -262,13 +258,10 @@ def test_t9_known_recall(bm25_retriever, bill_provisions):
 
 @pytest.mark.api
 @pytest.mark.skipif(not HAS_OPENAI_KEY, reason="OPENAI_API_KEY not set")
-def test_t10_embedding_cache(municipal_sections):
-    import shutil
-    from src.retrieval.dense_retriever import DenseRetriever
+def test_t10_embedding_cache(municipal_sections, tmp_path):
+    from src.retrieval import DenseRetriever
 
-    cache_dir = Path("/tmp/legislaide_test_cache_t10")
-    if cache_dir.exists():
-        shutil.rmtree(cache_dir)
+    cache_dir = tmp_path / "legislaide_test_cache_t10"
 
     subset = municipal_sections[:50]
     ids = [s.id for s in subset]
@@ -289,5 +282,3 @@ def test_t10_embedding_cache(municipal_sections):
     res1 = r1.query(q, top_n=10)
     res2 = r2.query(q, top_n=10)
     assert [r[0] for r in res1] == [r[0] for r in res2]
-
-    shutil.rmtree(cache_dir)

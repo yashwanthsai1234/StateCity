@@ -1,0 +1,255 @@
+{
+  "overview": {
+    "llm": {
+      "total": 8424,
+      "bill": 40,
+      "code": 8384,
+      "sources": 1232,
+      "bill_sections": 5,
+      "rel_dist": {
+        "APPLIES_TO": 1330,
+        "REQUIRES": 3596,
+        "PROHIBITS": 1168,
+        "PERMITS": 1021,
+        "EXEMPTS": 344,
+        "CAPS_AT": 384,
+        "OVERRIDES": 48,
+        "DEFINES": 506,
+        "AMENDS": 27
+      }
+    },
+    "spacy": {
+      "total": 5369,
+      "bill": 42,
+      "code": 5327,
+      "sources": 1014,
+      "bill_sections": 10,
+      "rel_dist": {
+        "REQUIRES": 3203,
+        "PERMITS": 961,
+        "PROHIBITS": 508,
+        "CAPS_AT": 10,
+        "DEFINES": 558,
+        "OVERRIDES": 11,
+        "EXEMPTS": 46,
+        "APPLIES_TO": 72
+      }
+    },
+    "hybrid": {
+      "total": 5972,
+      "bill": 42,
+      "code": 5930,
+      "sources": 1094,
+      "bill_sections": 10,
+      "rel_dist": {
+        "REQUIRES": 3427,
+        "PERMITS": 1037,
+        "PROHIBITS": 589,
+        "CAPS_AT": 23,
+        "DEFINES": 604,
+        "OVERRIDES": 19,
+        "EXEMPTS": 63,
+        "APPLIES_TO": 203,
+        "AMENDS": 7
+      }
+    }
+  },
+  "hybrid_vs_llm": {
+    "total": {
+      "llm": 8424,
+      "hybrid": 5972
+    },
+    "exact_overlap": {
+      "intersection": 472,
+      "union": 13918,
+      "jaccard": 0.0339
+    },
+    "source_coverage": {
+      "llm": 1232,
+      "hybrid": 1094,
+      "shared": 813,
+      "llm_only": 419,
+      "hybrid_only": 281
+    },
+    "relation_level": {
+      "llm_sr": 3118,
+      "hybrid_sr": 2014,
+      "shared_sr": 1110,
+      "precision_hybrid_vs_llm": 0.5511,
+      "recall_hybrid_vs_llm": 0.356,
+      "f1": 0.4326
+    },
+    "fuzzy_object": {
+      "comparisons": 4507,
+      "fuzzy_matches_gt_0.5": 663,
+      "fuzzy_rate": 0.1471,
+      "avg_similarity": 0.2197
+    },
+    "relation_dist": {
+      "llm": {
+        "APPLIES_TO": 1330,
+        "REQUIRES": 3596,
+        "PROHIBITS": 1168,
+        "PERMITS": 1021,
+        "EXEMPTS": 344,
+        "CAPS_AT": 384,
+        "OVERRIDES": 48,
+        "DEFINES": 506,
+        "AMENDS": 27
+      },
+      "hybrid": {
+        "REQUIRES": 3427,
+        "PERMITS": 1037,
+        "PROHIBITS": 589,
+        "CAPS_AT": 23,
+        "DEFINES": 604,
+        "OVERRIDES": 19,
+        "EXEMPTS": 63,
+        "APPLIES_TO": 203,
+        "AMENDS": 7
+      }
+    }
+  },
+  "hybrid_vs_spacy": {
+    "total": {
+      "spacy": 5369,
+      "hybrid": 5972
+    },
+    "exact_overlap": {
+      "intersection": 5369,
+      "union": 5972,
+      "jaccard": 0.899
+    },
+    "source_coverage": {
+      "spacy": 1014,
+      "hybrid": 1094,
+      "shared": 1014,
+      "spacy_only": 0,
+      "hybrid_only": 80
+    },
+    "relation_level": {
+      "spacy_sr": 1823,
+      "hybrid_sr": 2014,
+      "shared_sr": 1823,
+      "precision_hybrid_vs_spacy": 0.9052,
+      "recall_hybrid_vs_spacy": 1.0,
+      "f1": 0.9502
+    },
+    "fuzzy_object": {
+      "comparisons": 5369,
+      "fuzzy_matches_gt_0.5": 5369,
+      "fuzzy_rate": 1.0,
+      "avg_similarity": 1.0
+    },
+    "relation_dist": {
+      "spacy": {
+        "REQUIRES": 3203,
+        "PERMITS": 961,
+        "PROHIBITS": 508,
+        "CAPS_AT": 10,
+        "DEFINES": 558,
+        "OVERRIDES": 11,
+        "EXEMPTS": 46,
+        "APPLIES_TO": 72
+      },
+      "hybrid": {
+        "REQUIRES": 3427,
+        "PERMITS": 1037,
+        "PROHIBITS": 589,
+        "CAPS_AT": 23,
+        "DEFINES": 604,
+        "OVERRIDES": 19,
+        "EXEMPTS": 63,
+        "APPLIES_TO": 203,
+        "AMENDS": 7
+      }
+    }
+  },
+  "llm_vs_spacy": {
+    "total": {
+      "llm": 8424,
+      "spacy": 5369
+    },
+    "exact_overlap": {
+      "intersection": 1,
+      "union": 13786,
+      "jaccard": 0.0001
+    },
+    "source_coverage": {
+      "llm": 1232,
+      "spacy": 1014,
+      "shared": 735,
+      "llm_only": 497,
+      "spacy_only": 279
+    },
+    "relation_level": {
+      "llm_sr": 3118,
+      "spacy_sr": 1823,
+      "shared_sr": 928,
+      "precision_spacy_vs_llm": 0.5091,
+      "recall_spacy_vs_llm": 0.2976,
+      "f1": 0.3756
+    },
+    "fuzzy_object": {
+      "comparisons": 3932,
+      "fuzzy_matches_gt_0.5": 123,
+      "fuzzy_rate": 0.0313,
+      "avg_similarity": 0.1182
+    },
+    "relation_dist": {
+      "llm": {
+        "APPLIES_TO": 1330,
+        "REQUIRES": 3596,
+        "PROHIBITS": 1168,
+        "PERMITS": 1021,
+        "EXEMPTS": 344,
+        "CAPS_AT": 384,
+        "OVERRIDES": 48,
+        "DEFINES": 506,
+        "AMENDS": 27
+      },
+      "spacy": {
+        "REQUIRES": 3203,
+        "PERMITS": 961,
+        "PROHIBITS": 508,
+        "CAPS_AT": 10,
+        "DEFINES": 558,
+        "OVERRIDES": 11,
+        "EXEMPTS": 46,
+        "APPLIES_TO": 72
+      }
+    }
+  },
+  "hybrid_stats": {
+    "bill": {
+      "total_sections": 10,
+      "spacy_covered": 10,
+      "llm_needed": 0,
+      "spacy_triple_count": 42,
+      "llm_triple_count": 0,
+      "total_triple_count": 42,
+      "spacy_time": 0.67,
+      "llm_time": 0.0,
+      "llm_calls_saved_pct": 100.0
+    },
+    "code": {
+      "total_sections": 1082,
+      "spacy_covered": 1004,
+      "llm_needed": 78,
+      "spacy_triple_count": 5327,
+      "llm_triple_count": 603,
+      "total_triple_count": 5930,
+      "spacy_time": 42.69,
+      "llm_time": 624.52,
+      "llm_calls_saved_pct": 92.8
+    },
+    "combined": {
+      "total_sections": 1092,
+      "spacy_covered": 1014,
+      "llm_needed": 78,
+      "total_triples": 5972,
+      "spacy_triples": 5369,
+      "llm_triples": 603
+    }
+  }
+}

@@ -1,0 +1,587 @@
+{
+  "aggregate": {
+    "total_triples": {
+      "llm": 8424,
+      "spacy": 5369,
+      "ratio": 0.6373
+    },
+    "exact_triple_overlap": {
+      "intersection": 1,
+      "union": 13786,
+      "jaccard": 0.0001
+    },
+    "source_id_coverage": {
+      "llm_unique_sources": 1232,
+      "spacy_unique_sources": 1014,
+      "shared_sources": 735,
+      "llm_only_sources": 497,
+      "spacy_only_sources": 279
+    },
+    "relation_level_match": {
+      "llm_sr_pairs": 3118,
+      "spacy_sr_pairs": 1823,
+      "shared_sr_pairs": 928,
+      "precision_proxy": 0.5091,
+      "recall_proxy": 0.2976,
+      "f1_proxy": 0.3756
+    },
+    "relation_distribution": {
+      "llm": {
+        "APPLIES_TO": 1330,
+        "REQUIRES": 3596,
+        "PROHIBITS": 1168,
+        "PERMITS": 1021,
+        "EXEMPTS": 344,
+        "CAPS_AT": 384,
+        "OVERRIDES": 48,
+        "DEFINES": 506,
+        "AMENDS": 27
+      },
+      "spacy": {
+        "REQUIRES": 3203,
+        "PERMITS": 961,
+        "PROHIBITS": 508,
+        "CAPS_AT": 10,
+        "DEFINES": 558,
+        "OVERRIDES": 11,
+        "EXEMPTS": 46,
+        "APPLIES_TO": 72
+      }
+    }
+  },
+  "fuzzy_metrics": {
+    "shared_sr_keys": 928,
+    "total_comparisons": 3932,
+    "fuzzy_matches": 123,
+    "fuzzy_match_rate": 0.0313,
+    "avg_object_similarity": 0.1182,
+    "threshold": 0.5
+  },
+  "bill_comparison": {
+    "total_llm_bill_triples": 40,
+    "total_spacy_bill_triples": 42,
+    "exact_matches": 0,
+    "fuzzy_matches": 0,
+    "per_section": [
+      {
+        "source_id": "SB543_SEC10",
+        "llm_triples": [
+          {
+            "relation": "APPLIES_TO",
+            "object": "jadu_ordinance"
+          },
+          {
+            "relation": "CAPS_AT",
+            "object": "local_agency_response_time:30_days"
+          },
+          {
+            "relation": "CAPS_AT",
+            "object": "submission_deadline:60_days_after_adoption"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "department_notify_attorney_general_of_state_law_violation"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "department_submit_written_findings_on_ordinance_compliance"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "local_agency_adopt_ordinance_with_resolution_findings"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "local_agency_amend_ordinance_for_compliance"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "ordinance_null_and_void_if_no_response_within_30_days"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "ordinance_null_and_void_if_not_submitted_within_60_days"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "department_consider_prior_compliant_ordinance_adoption_2017_2020"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "department_notify_local_agency_of_noncompliance"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "local_agency_apply_article_standards_for_jadu_approval"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "local_agency_consider_department_findings"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "local_agency_submit_jadu_ordinance_to_department"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "resolution_findings_explain_ordinance_compliance"
+          }
+        ],
+        "spacy_triples": [
+          {
+            "relation": "CAPS_AT",
+            "object": "60_days"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "consider_whether_local"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "submit_written_findings_regarding_ordinance_compliance_with_this_article"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "apply_standards_established_in_this_article_for"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "consider_department_findings_and"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "notify_local_agency"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "notify_local_agency_and_may_notify_attorney_general"
+          }
+        ],
+        "exact_matches": 0,
+        "llm_only": 15,
+        "spacy_only": 7
+      },
+      {
+        "source_id": "SB543_SEC11",
+        "llm_triples": [],
+        "spacy_triples": [
+          {
+            "relation": "CAPS_AT",
+            "object": "60_days"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "charge_fee_reimbursing_permit_issuance_costs"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "cure_and_address"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "delay_jadu_approval_until_new_dwelling"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "require_items_not"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "be_the_basis_for"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "return_written_full"
+          }
+        ],
+        "exact_matches": 0,
+        "llm_only": 0,
+        "spacy_only": 7
+      },
+      {
+        "source_id": "SB543_SEC12",
+        "llm_triples": [
+          {
+            "relation": "APPLIES_TO",
+            "object": "jadu_permit_application"
+          },
+          {
+            "relation": "APPLIES_TO",
+            "object": "local_agency_without_jadu_ordinance"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "discretionary_review"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "ministerial_approval_or_disapproval"
+          }
+        ],
+        "spacy_triples": [
+          {
+            "relation": "REQUIRES",
+            "object": "approve_or_disapprove_ministerially_without_discretionary"
+          }
+        ],
+        "exact_matches": 0,
+        "llm_only": 4,
+        "spacy_only": 1
+      },
+      {
+        "source_id": "SB543_SEC13",
+        "llm_triples": [
+          {
+            "relation": "EXEMPTS",
+            "object": "local_agency_authority_adopting_less_restrictive_jadu_creation_requirements"
+          },
+          {
+            "relation": "OVERRIDES",
+            "object": "conflicting_local_ordinance"
+          }
+        ],
+        "spacy_triples": [
+          {
+            "relation": "OVERRIDES",
+            "object": "conflicting"
+          }
+        ],
+        "exact_matches": 0,
+        "llm_only": 2,
+        "spacy_only": 1
+      },
+      {
+        "source_id": "SB543_SEC3",
+        "llm_triples": [],
+        "spacy_triples": [
+          {
+            "relation": "CAPS_AT",
+            "object": "60_days"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "charge_fee_reimbursing_implementation_costs"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "cure_and_address"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "delay_adu_approval_until_new_dwelling_decision"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "require_items_not"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "be_the_basis_for"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "determine_whether_application_is_complete_and"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "return_written_full"
+          }
+        ],
+        "exact_matches": 0,
+        "llm_only": 0,
+        "spacy_only": 8
+      },
+      {
+        "source_id": "SB543_SEC4",
+        "llm_triples": [
+          {
+            "relation": "APPLIES_TO",
+            "object": "adu_permit_application"
+          },
+          {
+            "relation": "APPLIES_TO",
+            "object": "local_agency_without_adu_ordinance"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "discretionary_review_of_adu_permit_application"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "ministerial_approval_or_disapproval_of_adu_permit_application"
+          }
+        ],
+        "spacy_triples": [
+          {
+            "relation": "REQUIRES",
+            "object": "approve_or_disapprove_ministerially_without_discretionary"
+          }
+        ],
+        "exact_matches": 0,
+        "llm_only": 4,
+        "spacy_only": 1
+      },
+      {
+        "source_id": "SB543_SEC5",
+        "llm_triples": [],
+        "spacy_triples": [
+          {
+            "relation": "PROHIBITS",
+            "object": "establish_by_ordinance"
+          }
+        ],
+        "exact_matches": 0,
+        "llm_only": 0,
+        "spacy_only": 1
+      },
+      {
+        "source_id": "SB543_SEC6",
+        "llm_triples": [],
+        "spacy_triples": [
+          {
+            "relation": "PERMITS",
+            "object": "impose"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "require_percolation_test_completed_within_last_five_years"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "be_required_in_an_accessory"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "exceed_existing_units_on_lot"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "require_existing_multifamily_dwelling"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "trigger_primary_dwelling"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "ministerially_approve_building_permit_application_within"
+          }
+        ],
+        "exact_matches": 0,
+        "llm_only": 0,
+        "spacy_only": 7
+      },
+      {
+        "source_id": "SB543_SEC7",
+        "llm_triples": [],
+        "spacy_triples": [
+          {
+            "relation": "DEFINES",
+            "object": "fee"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "require_new_or_separate_utility_connection"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "exceed_reasonable_service_provision"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "impose"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "require_new_or_separate_utility"
+          }
+        ],
+        "exact_matches": 0,
+        "llm_only": 0,
+        "spacy_only": 5
+      },
+      {
+        "source_id": "SB543_SEC9",
+        "llm_triples": [
+          {
+            "relation": "EXEMPTS",
+            "object": "building_deemed_substandard_health_safety_code_17920_3"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "homeowner_pay_fees_utility_infrastructure_health_safety_code_17920_3_compliance"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "local_agency_deny_permit_unpermitted_adu_jadu_pre_2020_health_safety_code_17920_3_violation"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "homeowner_pay_capacity_charges_unpermitted_adu_jadu_pre_2020"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "homeowner_pay_connection_charges_unpermitted_adu_jadu_pre_2020"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "homeowner_pay_impact_fees_unpermitted_adu_jadu_pre_2020"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "local_agency_deny_permit_unpermitted_adu_jadu_pre_2020_building_standards_violation"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "local_agency_deny_permit_unpermitted_adu_jadu_pre_2020_noncompliance_article"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "local_agency_penalize_applicant_noncompliance_found"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "local_agency_approve_necessary_permits_correcting_noncompliance"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "local_agency_inform_public_permit_checklists_internet_website"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "local_agency_inspector_inspect_unpermitted_adu_jadu_pre_2020_health_safety_compliance"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "local_agency_inspector_provide_recommendations_health_safety_compliance"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "local_agency_provide_checklist_health_safety_code_17920_3_substandard_conditions"
+          },
+          {
+            "relation": "REQUIRES",
+            "object": "local_agency_provide_information_confidential_third_party_code_inspection"
+          }
+        ],
+        "spacy_triples": [
+          {
+            "relation": "PERMITS",
+            "object": "inspect_for_health_and_safety_compliance_and_provide"
+          },
+          {
+            "relation": "PERMITS",
+            "object": "obtain_confidential_thirdparty_code"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "deny_permit_for_unpermitted_adu_or_jadu_constructed_before"
+          },
+          {
+            "relation": "PROHIBITS",
+            "object": "penalize"
+          }
+        ],
+        "exact_matches": 0,
+        "llm_only": 15,
+        "spacy_only": 4
+      }
+    ]
+  },
+  "bill_aggregate": {
+    "total_triples": {
+      "llm": 40,
+      "spacy": 42,
+      "ratio": 1.05
+    },
+    "exact_triple_overlap": {
+      "intersection": 0,
+      "union": 82,
+      "jaccard": 0.0
+    },
+    "source_id_coverage": {
+      "llm_unique_sources": 5,
+      "spacy_unique_sources": 10,
+      "shared_sources": 5,
+      "llm_only_sources": 0,
+      "spacy_only_sources": 5
+    },
+    "relation_level_match": {
+      "llm_sr_pairs": 17,
+      "spacy_sr_pairs": 23,
+      "shared_sr_pairs": 8,
+      "precision_proxy": 0.3478,
+      "recall_proxy": 0.4706,
+      "f1_proxy": 0.4
+    },
+    "relation_distribution": {
+      "llm": {
+        "APPLIES_TO": 5,
+        "REQUIRES": 14,
+        "PROHIBITS": 10,
+        "PERMITS": 6,
+        "EXEMPTS": 2,
+        "CAPS_AT": 2,
+        "OVERRIDES": 1
+      },
+      "spacy": {
+        "REQUIRES": 12,
+        "PERMITS": 13,
+        "PROHIBITS": 12,
+        "CAPS_AT": 3,
+        "DEFINES": 1,
+        "OVERRIDES": 1
+      }
+    }
+  },
+  "code_aggregate": {
+    "total_triples": {
+      "llm": 8384,
+      "spacy": 5327,
+      "ratio": 0.6354
+    },
+    "exact_triple_overlap": {
+      "intersection": 1,
+      "union": 13704,
+      "jaccard": 0.0001
+    },
+    "source_id_coverage": {
+      "llm_unique_sources": 1227,
+      "spacy_unique_sources": 1004,
+      "shared_sources": 730,
+      "llm_only_sources": 497,
+      "spacy_only_sources": 274
+    },
+    "relation_level_match": {
+      "llm_sr_pairs": 3101,
+      "spacy_sr_pairs": 1800,
+      "shared_sr_pairs": 920,
+      "precision_proxy": 0.5111,
+      "recall_proxy": 0.2967,
+      "f1_proxy": 0.3754
+    },
+    "relation_distribution": {
+      "llm": {
+        "PROHIBITS": 1158,
+        "REQUIRES": 3582,
+        "PERMITS": 1015,
+        "CAPS_AT": 382,
+        "APPLIES_TO": 1325,
+        "DEFINES": 506,
+        "EXEMPTS": 342,
+        "OVERRIDES": 47,
+        "AMENDS": 27
+      },
+      "spacy": {
+        "PROHIBITS": 496,
+        "REQUIRES": 3191,
+        "PERMITS": 948,
+        "DEFINES": 557,
+        "EXEMPTS": 46,
+        "OVERRIDES": 10,
+        "APPLIES_TO": 72,
+        "CAPS_AT": 7
+      }
+    }
+  }
+}

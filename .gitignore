@@ -40,3 +40,7 @@ data/embeddings_cache/
 
 # mypy
 .mypy_cache/
+
+# Root-level source/reference documents (tracked in data/)
+/*.xlsx
+/*.docx

@@ -19,6 +19,13 @@ def _extract_number(value: str) -> Optional[float]:
     return None
 
 
+def _concept_prefix(concept: str) -> str:
+    """Extract metric prefix from a concept like 'review_period:15_days' → 'review_period'."""
+    if ":" in concept:
+        return concept.split(":")[0]
+    return concept
+
+
 def detect_conflicts(
     graph: nx.MultiDiGraph,
     candidate_pairs: List[Dict],
@@ -29,7 +36,8 @@ def detect_conflicts(
     For each (provision_id, section_id) pair:
     1. Find concept nodes reachable from both
     2. Check for opposing relations (REQUIRES ↔ PROHIBITS)
-    3. Check for numerical contradictions (CAPS_AT comparisons)
+    3. Check for numerical contradictions (CAPS_AT comparisons across concepts
+       sharing the same metric prefix)
     4. Check for exemption gaps (EXEMPTS ↔ REQUIRES)
 
     Args:
@@ -50,7 +58,7 @@ def detect_conflicts(
         code_triples = []
 
         # Get concept nodes reachable from provision
-        prov_concepts = {}  # concept → list of (relation, full_edge_data)
+        prov_concepts = {}  # concept → list of relations
         if graph.has_node(prov_id):
             for _, target, data in graph.edges(prov_id, data=True):
                 rel = data.get("type", "")
@@ -86,22 +94,6 @@ def detect_conflicts(
                         "concept": concept,
                     })
 
-            # Check 2: Numerical contradiction (CAPS_AT vs CAPS_AT)
-            if CAPS_AT in bill_rels and CAPS_AT in code_rels:
-                bill_val = _extract_number(concept)
-                code_val = _extract_number(concept)
-                # For numerical conflicts we need to compare across different
-                # concept nodes that represent the same measure
-                # In practice, both point to the same concept so we look at
-                # the concept string for the value
-                if bill_val is not None and code_val is not None:
-                    if bill_val != code_val:
-                        flags.append({
-                            "type": "NUMERICAL_CONFLICT",
-                            "detail": f"bill={bill_val} vs code={code_val}",
-                            "concept": concept,
-                        })
-
             # Check 3: Exemption gap (bill EXEMPTS, code REQUIRES)
             if "EXEMPTS" in bill_rels and "REQUIRES" in code_rels:
                 flags.append({
@@ -109,6 +101,30 @@ def detect_conflicts(
                     "detail": "bill exempts what code requires",
                     "concept": concept,
                 })
+
+        # Check 2: Numerical contradiction — compare CAPS_AT concepts sharing
+        # the same metric prefix (e.g., review_period:15_days vs review_period:60_days)
+        bill_caps = [c for c, rels in prov_concepts.items() if CAPS_AT in rels]
+        code_caps = [c for c, rels in sec_concepts.items() if CAPS_AT in rels]
+
+        for bc in bill_caps:
+            bc_prefix = _concept_prefix(bc)
+            bill_val = _extract_number(bc)
+            if bill_val is None:
+                continue
+            for cc in code_caps:
+                cc_prefix = _concept_prefix(cc)
+                if bc_prefix != cc_prefix:
+                    continue
+                code_val = _extract_number(cc)
+                if code_val is None:
+                    continue
+                if bill_val != code_val:
+                    flags.append({
+                        "type": "NUMERICAL_CONFLICT",
+                        "detail": f"bill={bill_val} vs code={code_val}",
+                        "concept": bc_prefix,
+                    })
 
         result = {
             **pair,

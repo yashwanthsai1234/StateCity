@@ -6,7 +6,7 @@ from typing import List, Tuple
 
 from rank_bm25 import BM25Okapi
 
-from src.parsers.models import MunicipalSection
+from src.parsers import MunicipalSection
 
 logger = logging.getLogger(__name__)
 

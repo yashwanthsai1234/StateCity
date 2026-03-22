@@ -7,7 +7,7 @@ from typing import List
 import pandas as pd
 
 from config.settings import MUNICIPAL_CODE_PATH, CHAPTER_DOMAIN_MAP
-from src.parsers.models import MunicipalSection
+from .models import MunicipalSection
 
 
 def _extract_section_id(title: str, node_id: str) -> str:

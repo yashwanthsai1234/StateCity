@@ -4,7 +4,7 @@ import re
 from typing import List
 
 from config.settings import PREFILTER_KEYWORDS
-from src.parsers.models import MunicipalSection
+from src.parsers import MunicipalSection
 
 
 def prefilter_sections(

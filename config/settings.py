@@ -1,10 +1,13 @@
 """Pipeline configuration constants."""
 
+import logging
 import os
 from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv()
+
+_logger = logging.getLogger(__name__)
 
 # ── Paths ────────────────────────────────────────────────────────────────────
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -15,18 +18,24 @@ OUTPUT_DIR = DATA_DIR / "output"
 TRIPLES_DIR = OUTPUT_DIR / "triples"
 GRAPH_DIR = OUTPUT_DIR / "graph"
 CANDIDATES_DIR = OUTPUT_DIR / "candidates"
-REPORT_DIR = OUTPUT_DIR / "report"
+RESULTS_DIR = PROJECT_ROOT / "results"
 
 # ── API Keys ─────────────────────────────────────────────────────────────────
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY", "")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 
+if not ANTHROPIC_API_KEY:
+    _logger.warning("ANTHROPIC_API_KEY not set — stages 2 and 7 (triple extraction, NLI) will fail")
+if not OPENAI_API_KEY:
+    _logger.warning("OPENAI_API_KEY not set — stage 4 dense retrieval will fall back to BM25+KG only")
+
 # ── Haiku (Triple Extraction + NLI + Report) ─────────────────────────────────
-HAIKU_MODEL = "claude-3-5-haiku-20241022"
+HAIKU_MODEL = "claude-haiku-4-5-20251001"
 HAIKU_MAX_TOKENS = 1024
 HAIKU_TEMPERATURE = 0.0
 HAIKU_WORKERS = 4
 RATE_LIMIT_RPM = 50
+NLI_BATCH_CONCURRENCY = 10
 CHUNK_SIZE = 10
 POLL_INTERVAL_SEC = 2
 

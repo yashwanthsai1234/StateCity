@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import List
 
 from config.settings import BILL_PATH
-from src.parsers.models import BillProvision
+from .models import BillProvision
 
 
 # ── Provision type detection patterns ────────────────────────────────────────
@@ -84,7 +84,7 @@ def _classify_provision(text: str) -> str:
     for pattern in _DEFINITION_PATTERNS:
         if re.search(pattern, text_lower):
             # Only classify as DEFINITION if the section is primarily definitional
-            # (check if "means" appears in the first 200 chars)
+            # (check if "means" appears in the first 300 chars)
             if re.search(pattern, text_lower[:300]):
                 return "DEFINITION"
 

@@ -6,15 +6,22 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from config.settings import CLASSIFICATION_LABELS, REPORT_DIR
+from config.settings import CLASSIFICATION_LABELS, RESULTS_DIR
 
 logger = logging.getLogger(__name__)
 
 EVAL_DIR = Path(__file__).resolve().parent
 GOLD_SET_PATH = EVAL_DIR / "gold_set.json"
 
-# Severity ordering for within-1 matching
-SEVERITY_INDEX = {label: i for i, label in enumerate(CLASSIFICATION_LABELS)}
+# Severity ordering for within-1 matching (explicit, not derived from list order)
+# HARD_CONFLICT(0) > SOFT_CONFLICT(1) > AMBIGUOUS(2) > PARTIAL_COMPLIANCE(3) > FULL_COMPLIANCE(4)
+SEVERITY_INDEX = {
+    "HARD_CONFLICT": 0,
+    "SOFT_CONFLICT": 1,
+    "AMBIGUOUS": 2,
+    "PARTIAL_COMPLIANCE": 3,
+    "FULL_COMPLIANCE": 4,
+}
 
 # Binary conflict grouping: HARD_CONFLICT and SOFT_CONFLICT are "conflict"
 CONFLICT_LABELS = {"HARD_CONFLICT", "SOFT_CONFLICT"}
@@ -32,7 +39,7 @@ def load_gold_set(path: Optional[Path] = None) -> List[Dict]:
 def load_report(path: Optional[Path] = None) -> List[Dict]:
     """Load findings from a compliance report."""
     if path is None:
-        path = REPORT_DIR / "compliance_report.json"
+        path = RESULTS_DIR / "compliance_report.json"
     with open(path) as f:
         data = json.load(f)
     return data["findings"]
@@ -40,6 +47,17 @@ def load_report(path: Optional[Path] = None) -> List[Dict]:
 
 def _pair_key(provision_id: str, section_id: str) -> str:
     return f"{provision_id}||{section_id}"
+
+
+def _extract_ids(finding: Dict) -> tuple:
+    """Extract (provision_id, section_id) from a finding dict, handling nested formats."""
+    prov_id = finding.get("provision_id", "")
+    sec_id = finding.get("section_id", "")
+    if not prov_id and "bill_provision" in finding:
+        prov_id = finding["bill_provision"].get("ref", "")
+    if not sec_id and "code_section" in finding:
+        sec_id = finding["code_section"].get("ref", "")
+    return prov_id, sec_id
 
 
 def match_pairs(
@@ -61,13 +79,7 @@ def match_pairs(
 
     finding_map = {}
     for f in findings:
-        # Findings use bill_provision.ref / code_section.ref or nested IDs
-        prov_id = f.get("provision_id", "")
-        sec_id = f.get("section_id", "")
-        if not prov_id and "bill_provision" in f:
-            prov_id = f["bill_provision"].get("ref", "")
-        if not sec_id and "code_section" in f:
-            sec_id = f["code_section"].get("ref", "")
+        prov_id, sec_id = _extract_ids(f)
         key = _pair_key(prov_id, sec_id)
         finding_map[key] = f
 
@@ -103,12 +115,7 @@ def compute_conflict_detection_metrics(
 
     finding_map = {}
     for f in findings:
-        prov_id = f.get("provision_id", "")
-        sec_id = f.get("section_id", "")
-        if not prov_id and "bill_provision" in f:
-            prov_id = f["bill_provision"].get("ref", "")
-        if not sec_id and "code_section" in f:
-            sec_id = f["code_section"].get("ref", "")
+        prov_id, sec_id = _extract_ids(f)
         key = _pair_key(prov_id, sec_id)
         classification = f.get("classification", "")
         finding_map[key] = classification in CONFLICT_LABELS

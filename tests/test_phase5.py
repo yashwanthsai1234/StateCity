@@ -15,7 +15,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from config.settings import CLASSIFICATION_LABELS
-from src.reporting.report_generator import ReportGenerator
+from src.reporting import ReportGenerator
 from evaluation.evaluate import (
     load_gold_set,
     match_pairs,

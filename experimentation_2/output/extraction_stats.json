@@ -1,0 +1,32 @@
+{
+  "bill": {
+    "total_sections": 10,
+    "spacy_covered": 10,
+    "llm_needed": 0,
+    "spacy_triple_count": 42,
+    "llm_triple_count": 0,
+    "total_triple_count": 42,
+    "spacy_time": 0.67,
+    "llm_time": 0.0,
+    "llm_calls_saved_pct": 100.0
+  },
+  "code": {
+    "total_sections": 1082,
+    "spacy_covered": 1004,
+    "llm_needed": 78,
+    "spacy_triple_count": 5327,
+    "llm_triple_count": 603,
+    "total_triple_count": 5930,
+    "spacy_time": 42.69,
+    "llm_time": 624.52,
+    "llm_calls_saved_pct": 92.8
+  },
+  "combined": {
+    "total_sections": 1092,
+    "spacy_covered": 1014,
+    "llm_needed": 78,
+    "total_triples": 5972,
+    "spacy_triples": 5369,
+    "llm_triples": 603
+  }
+}

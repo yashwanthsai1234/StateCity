@@ -1,7 +1,6 @@
 """Data models for parsed municipal code sections and bill provisions."""
 
 from dataclasses import dataclass, field, asdict
-from typing import Optional
 import json
 
 
@@ -61,4 +60,5 @@ class BillProvision:
     @property
     def is_operative(self) -> bool:
         """Returns True if this provision creates legal obligations."""
-        return self.type in ("MANDATE", "PROHIBITION", "PREEMPTION")
+        from config.settings import OPERATIVE_TYPES
+        return self.type in OPERATIVE_TYPES

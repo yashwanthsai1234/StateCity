@@ -1,11 +1,12 @@
 """LLM-based Legal NLI classifier using Claude Haiku with triple augmentation."""
 
+import asyncio
 import json
 import logging
 import time
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
-from anthropic import Anthropic
+from anthropic import Anthropic, AsyncAnthropic, APIError, APIConnectionError, APITimeoutError
 
 from config.settings import (
     ANTHROPIC_API_KEY,
@@ -13,8 +14,9 @@ from config.settings import (
     HAIKU_MAX_TOKENS,
     HAIKU_TEMPERATURE,
     CLASSIFICATION_LABELS,
+    NLI_BATCH_CONCURRENCY,
 )
-from src.classification.prompts import build_nli_prompt
+from .prompts import build_nli_prompt
 
 logger = logging.getLogger(__name__)
 
@@ -23,24 +25,14 @@ class NLIClassifier:
     """Classify provision-section pairs using triple-augmented Haiku prompts."""
 
     def __init__(self, api_key: str = None):
-        self.client = Anthropic(api_key=api_key or ANTHROPIC_API_KEY)
+        key = api_key or ANTHROPIC_API_KEY
+        self.client = Anthropic(api_key=key)
+        self.async_client = AsyncAnthropic(api_key=key)
         self.model = HAIKU_MODEL
         self.max_retries = 2
 
-    def classify(self, annotated_pair: Dict) -> Dict:
-        """
-        Classify a single annotated candidate pair.
-
-        Args:
-            annotated_pair: Dict with keys:
-                - provision_id, provision_text, provision_ref
-                - section_id, section_text, section_title, section_ref
-                - bill_triples, code_triples, conflict_flags
-
-        Returns:
-            Verdict dict with classification, confidence, reasoning, remediation
-        """
-        # Build structural flag summary
+    def _build_prompt(self, annotated_pair: Dict) -> str:
+        """Build the NLI prompt for a single pair."""
         flags = annotated_pair.get("conflict_flags", [])
         if flags:
             flag_strs = [f"{f['type']}: {f['detail']}" for f in flags]
@@ -48,7 +40,7 @@ class NLIClassifier:
         else:
             structural_flag = "None"
 
-        prompt = build_nli_prompt(
+        return build_nli_prompt(
             provision_text=annotated_pair.get("provision_text", ""),
             section_text=annotated_pair.get("section_text", ""),
             bill_ref=annotated_pair.get("provision_ref", annotated_pair.get("provision_id", "")),
@@ -58,6 +50,10 @@ class NLIClassifier:
             code_triples=annotated_pair.get("code_triples", []),
             structural_flag=structural_flag,
         )
+
+    def classify(self, annotated_pair: Dict) -> Dict:
+        """Classify a single annotated candidate pair (synchronous)."""
+        prompt = self._build_prompt(annotated_pair)
 
         for attempt in range(self.max_retries + 1):
             try:
@@ -72,7 +68,7 @@ class NLIClassifier:
                 if verdict:
                     return verdict
 
-            except Exception as e:
+            except (APIError, APIConnectionError, APITimeoutError, json.JSONDecodeError) as e:
                 wait = 2 ** attempt
                 logger.warning(
                     f"Haiku API error on attempt {attempt + 1} for "
@@ -81,15 +77,45 @@ class NLIClassifier:
                 if attempt < self.max_retries:
                     time.sleep(wait)
 
-        # Fallback verdict if all retries fail
+        return self._fallback_verdict(annotated_pair)
+
+    async def _classify_async(self, annotated_pair: Dict, semaphore: asyncio.Semaphore) -> Dict:
+        """Classify a single pair asynchronously with concurrency control."""
+        prompt = self._build_prompt(annotated_pair)
+
+        async with semaphore:
+            for attempt in range(self.max_retries + 1):
+                try:
+                    response = await self.async_client.messages.create(
+                        model=self.model,
+                        max_tokens=HAIKU_MAX_TOKENS,
+                        temperature=HAIKU_TEMPERATURE,
+                        messages=[{"role": "user", "content": prompt}],
+                    )
+                    raw = response.content[0].text.strip()
+                    verdict = self._parse_response(raw, annotated_pair)
+                    if verdict:
+                        return verdict
+
+                except (APIError, APIConnectionError, APITimeoutError, json.JSONDecodeError) as e:
+                    wait = 2 ** attempt
+                    logger.warning(
+                        f"Haiku API error on attempt {attempt + 1} for "
+                        f"{annotated_pair.get('provision_id')}: {e}"
+                    )
+                    if attempt < self.max_retries:
+                        await asyncio.sleep(wait)
+
         return self._fallback_verdict(annotated_pair)
 
     def _parse_response(self, raw: str, pair: Dict) -> Optional[Dict]:
         """Parse and validate Haiku's JSON response."""
-        # Strip markdown code fences
         if raw.startswith("```"):
             lines = raw.split("\n")
-            raw = "\n".join(lines[1:-1] if lines[-1].strip() == "```" else lines[1:])
+            lines = lines[1:]
+            if lines and lines[-1].strip().startswith("```"):
+                lines = lines[:-1]
+            raw = "\n".join(lines)
 
         try:
             data = json.loads(raw)
@@ -141,17 +167,27 @@ class NLIClassifier:
         }
 
     def classify_batch(
-        self, annotated_pairs: list, rate_limit_rpm: int = 50
-    ) -> list:
-        """Classify a batch of pairs with rate limiting."""
-        verdicts = []
-        delay = 60.0 / rate_limit_rpm
+        self,
+        annotated_pairs: List[Dict],
+        concurrency: int = NLI_BATCH_CONCURRENCY,
+    ) -> List[Dict]:
+        """Classify pairs concurrently using async requests.
 
-        for i, pair in enumerate(annotated_pairs):
-            verdict = self.classify(pair)
-            verdicts.append(verdict)
+        Fires up to `concurrency` API calls in parallel, preserving
+        input order in the returned verdicts list.
+        """
+        logger.info(
+            f"Classifying {len(annotated_pairs)} pairs "
+            f"(concurrency={concurrency})"
+        )
 
-            if i < len(annotated_pairs) - 1:
-                time.sleep(delay)
+        async def _run():
+            semaphore = asyncio.Semaphore(concurrency)
+            tasks = [
+                self._classify_async(pair, semaphore)
+                for pair in annotated_pairs
+            ]
+            return await asyncio.gather(*tasks)
 
-        return verdicts
+        verdicts = asyncio.run(_run())
+        return list(verdicts)

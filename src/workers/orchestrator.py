@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import List
 
 from config.settings import HAIKU_WORKERS, POLL_INTERVAL_SEC
-from src.workers.chunk_manager import split_into_chunks, write_chunks, merge_outputs, check_completion
+from .chunk_manager import split_into_chunks, write_chunks, merge_outputs, check_completion, check_worker_errors
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +21,7 @@ def _tmux_available() -> bool:
 
 def _run_sequential(texts: List[dict], output_dir: Path) -> List[dict]:
     """Fallback: run extraction sequentially without tmux."""
-    from src.knowledge_graph.triple_extractor import TripleExtractor
+    from src.knowledge_graph import TripleExtractor
     from config.settings import RATE_LIMIT_RPM
 
     logger.info(f"Running sequential extraction for {len(texts)} texts (no tmux)")
@@ -96,7 +96,6 @@ def run_extraction(
     )
 
     # Create tmux session with first worker
-    worker_script = Path(__file__).resolve().parent / "worker.py"
     python_path = shutil.which("python") or "python3"
 
     # Find the venv python if available
@@ -105,55 +104,75 @@ def run_extraction(
     if venv_python.exists():
         python_path = str(venv_python)
 
-    cmd_0 = (
-        f"cd {project_root} && {python_path} -m src.workers.worker "
-        f"--id 0 --input {chunk_paths[0]} --output-dir {output_dir}"
-    )
-    subprocess.run(
-        ["tmux", "new-session", "-d", "-s", session_name, cmd_0],
-        check=True,
-    )
-    logger.info(f"tmux session '{session_name}' created with worker 0")
+    def _build_worker_cmd(worker_id: int, input_path: Path) -> list:
+        """Build worker command as a list (no shell interpolation)."""
+        return [
+            str(python_path), "-m", "src.workers.worker",
+            "--id", str(worker_id),
+            "--input", str(input_path),
+            "--output-dir", str(output_dir),
+        ]
 
-    # Create additional worker panes
-    for i in range(1, num_workers):
-        cmd = (
-            f"cd {project_root} && {python_path} -m src.workers.worker "
-            f"--id {i} --input {chunk_paths[i]} --output-dir {output_dir}"
-        )
+    try:
+        # Launch first worker in a new tmux session
+        cmd_0 = _build_worker_cmd(0, chunk_paths[0])
         subprocess.run(
-            ["tmux", "split-window", "-t", session_name, cmd],
+            ["tmux", "new-session", "-d", "-s", session_name,
+             "-c", str(project_root)] + cmd_0,
             check=True,
         )
-        # Rebalance layout to prevent pane too small errors
+        logger.info(f"tmux session '{session_name}' created with worker 0")
+
+        # Create additional worker panes
+        for i in range(1, num_workers):
+            cmd = _build_worker_cmd(i, chunk_paths[i])
+            subprocess.run(
+                ["tmux", "split-window", "-t", session_name,
+                 "-c", str(project_root)] + cmd,
+                check=True,
+            )
+            # Rebalance layout to prevent pane too small errors
+            subprocess.run(
+                ["tmux", "select-layout", "-t", session_name, "tiled"],
+                capture_output=True,
+            )
+            logger.info(f"Worker {i} added to tmux session")
+
+        # Poll for completion
+        logger.info(f"Polling for {num_workers} worker completions...")
+        max_wait = 600  # 10 minutes
+        elapsed = 0
+        timed_out = False
+        while elapsed < max_wait:
+            if check_completion(output_dir, num_workers):
+                logger.info(f"All {num_workers} workers complete after {elapsed}s")
+                break
+            time.sleep(POLL_INTERVAL_SEC)
+            elapsed += POLL_INTERVAL_SEC
+        else:
+            timed_out = True
+            logger.error(f"Workers timed out after {max_wait}s")
+
+    finally:
+        # Always kill tmux session, even on error
         subprocess.run(
-            ["tmux", "select-layout", "-t", session_name, "tiled"],
+            ["tmux", "kill-session", "-t", session_name],
             capture_output=True,
         )
-        logger.info(f"Worker {i} added to tmux session")
 
-    # Poll for completion
-    logger.info(f"Polling for {num_workers} worker completions...")
-    max_wait = 600  # 10 minutes
-    elapsed = 0
-    while elapsed < max_wait:
-        if check_completion(output_dir, num_workers):
-            logger.info(f"All {num_workers} workers complete after {elapsed}s")
-            break
-        time.sleep(POLL_INTERVAL_SEC)
-        elapsed += POLL_INTERVAL_SEC
-    else:
-        logger.error(f"Workers timed out after {max_wait}s")
-        # Continue with whatever output we have
-
-    # Kill tmux session
-    subprocess.run(
-        ["tmux", "kill-session", "-t", session_name],
-        capture_output=True,
-    )
+    # Check for worker errors
+    failed_workers = check_worker_errors(output_dir, num_workers)
+    if failed_workers:
+        logger.warning(f"Workers with errors: {failed_workers}")
 
     # Merge outputs
     merged = merge_outputs(output_dir)
-    logger.info(f"Merged {len(merged)} results from {num_workers} workers")
+    if timed_out:
+        logger.warning(
+            f"PARTIAL RESULTS: merged {len(merged)} results from {num_workers} "
+            f"workers after timeout — output may be incomplete"
+        )
+    else:
+        logger.info(f"Merged {len(merged)} results from {num_workers} workers")
 
     return merged

@@ -36,7 +36,7 @@ from config.settings import (
     GRAPH_DIR,
     MUNICIPAL_CODE_PATH,
     OUTPUT_DIR,
-    REPORT_DIR,
+    RESULTS_DIR,
     TRIPLES_DIR,
     RERANK_TOP_K,
 )
@@ -69,8 +69,7 @@ def run_pipeline(args) -> dict:
     logger.info("STAGE 1: Parse & Structure")
     t0 = time.time()
 
-    from src.parsers.municipal_parser import parse_municipal_code
-    from src.parsers.bill_parser import parse_bill
+    from src.parsers import parse_municipal_code, parse_bill
 
     sections = parse_municipal_code(MUNICIPAL_CODE_PATH)
     provisions = parse_bill(BILL_PATH)
@@ -90,9 +89,7 @@ def run_pipeline(args) -> dict:
     all_triples = []
 
     if not args.skip_extraction and not args.keyword_only:
-        from src.knowledge_graph.triple_extractor import TripleExtractor
-        from src.knowledge_graph.prefilter import prefilter_sections
-        from src.knowledge_graph.concept_normalizer import normalize_triples
+        from src.knowledge_graph import TripleExtractor, prefilter_sections, normalize_triples
 
         extractor = TripleExtractor()
 
@@ -153,7 +150,7 @@ def run_pipeline(args) -> dict:
 
     graph = None
     if all_triples and not args.keyword_only:
-        from src.knowledge_graph.graph_builder import KnowledgeGraphBuilder
+        from src.knowledge_graph import KnowledgeGraphBuilder
 
         builder = KnowledgeGraphBuilder()
         builder.build(bill_triples, code_triples)
@@ -161,7 +158,7 @@ def run_pipeline(args) -> dict:
 
         # Serialize
         GRAPH_DIR.mkdir(parents=True, exist_ok=True)
-        builder.save_graphml(GRAPH_DIR / "kg.graphml")
+        builder.save(GRAPH_DIR / "kg.graphml")
 
         logger.info(
             f"  Graph: {graph.number_of_nodes()} nodes, "
@@ -182,7 +179,7 @@ def run_pipeline(args) -> dict:
 
     if args.keyword_only:
         # Simple keyword-based pairing
-        from src.knowledge_graph.prefilter import prefilter_sections
+        from src.knowledge_graph import prefilter_sections
 
         relevant = prefilter_sections(sections)
         for prov in operative:
@@ -202,7 +199,7 @@ def run_pipeline(args) -> dict:
 
         # BM25
         if not args.no_bm25:
-            from src.retrieval.bm25_retriever import BM25Retriever
+            from src.retrieval import BM25Retriever
             bm25 = BM25Retriever(sections)
             for prov in operative:
                 results = bm25.query(prov.text)
@@ -210,7 +207,7 @@ def run_pipeline(args) -> dict:
 
         # Dense retrieval
         if not args.no_dense:
-            from src.retrieval.dense_retriever import DenseRetriever
+            from src.retrieval import DenseRetriever
             dense = DenseRetriever(
                 section_ids=[s.id for s in sections],
                 section_texts=[s.content for s in sections],
@@ -222,14 +219,14 @@ def run_pipeline(args) -> dict:
 
         # KG retrieval
         if not args.no_kg_retrieval and graph is not None:
-            from src.retrieval.kg_retriever import KGRetriever
+            from src.retrieval import KGRetriever
             kg_ret = KGRetriever(graph)
             for prov in operative:
                 results = kg_ret.query(prov.id)
                 ranked_lists_per_provision.setdefault(prov.id, []).append(results)
 
         # RRF Fusion
-        from src.retrieval.rrf_fusion import reciprocal_rank_fusion
+        from src.retrieval import reciprocal_rank_fusion
 
         for prov in operative:
             lists = ranked_lists_per_provision.get(prov.id, [])
@@ -259,7 +256,7 @@ def run_pipeline(args) -> dict:
     t0 = time.time()
 
     if not args.keyword_only and candidate_pairs:
-        from src.retrieval.cross_encoder_reranker import CrossEncoderReranker
+        from src.retrieval import CrossEncoderReranker
 
         reranker = CrossEncoderReranker(graph=graph)
 
@@ -306,7 +303,7 @@ def run_pipeline(args) -> dict:
     t0 = time.time()
 
     if not args.no_predetection and graph is not None and not args.keyword_only:
-        from src.knowledge_graph.conflict_detector import detect_conflicts
+        from src.knowledge_graph import detect_conflicts
 
         annotated_pairs = detect_conflicts(graph, candidate_pairs)
         conflict_count = sum(1 for p in annotated_pairs if p.get("conflict_flags"))
@@ -342,7 +339,7 @@ def run_pipeline(args) -> dict:
     logger.info("STAGE 7: LLM NLI Classification")
     t0 = time.time()
 
-    from src.classification.nli_classifier import NLIClassifier
+    from src.classification import NLIClassifier
 
     classifier = NLIClassifier()
     verdicts = classifier.classify_batch(annotated_pairs)
@@ -359,7 +356,7 @@ def run_pipeline(args) -> dict:
     logger.info("STAGE 8: Report Generation")
     t0 = time.time()
 
-    from src.reporting.report_generator import ReportGenerator
+    from src.reporting import ReportGenerator
 
     generator = ReportGenerator(
         bill_name="SB 543",
@@ -370,7 +367,7 @@ def run_pipeline(args) -> dict:
 
     report = generator.generate(
         verdicts=verdicts,
-        output_path=REPORT_DIR / "compliance_report.json",
+        output_path=RESULTS_DIR / "compliance_report.json",
         total_cost=0.0,  # Cost tracking can be added later
     )
 

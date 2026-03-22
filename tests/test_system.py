@@ -28,7 +28,7 @@ HAS_BOTH_KEYS = HAS_ANTHROPIC_KEY and HAS_OPENAI_KEY
 @pytest.fixture(scope="module")
 def synthetic_report():
     """Build a synthetic report that mimics full pipeline output."""
-    from src.reporting.report_generator import ReportGenerator
+    from src.reporting import ReportGenerator
 
     verdicts = [
         {
@@ -389,9 +389,9 @@ def test_t10_full_pipeline_e2e():
     )
 
     # Check output files exist
-    from config.settings import REPORT_DIR, CANDIDATES_DIR, GRAPH_DIR
+    from config.settings import RESULTS_DIR, CANDIDATES_DIR, GRAPH_DIR
 
-    report_path = REPORT_DIR / "compliance_report.json"
+    report_path = RESULTS_DIR / "compliance_report.json"
     assert report_path.exists(), "compliance_report.json not generated"
 
     candidates_path = CANDIDATES_DIR / "candidates.json"

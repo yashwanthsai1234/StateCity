@@ -38,9 +38,16 @@ class DenseRetriever:
             cache_file = self.cache_dir / "embeddings_cache.json"
             if cache_file.exists():
                 cached = json.loads(cache_file.read_text())
-                if len(cached["embeddings"]) == len(texts):
+                if (
+                    cached.get("model") == EMBEDDING_MODEL
+                    and len(cached["embeddings"]) == len(texts)
+                ):
                     logger.info(f"Loading {len(texts)} embeddings from cache")
                     return np.array(cached["embeddings"], dtype=np.float32)
+                elif cached.get("model") != EMBEDDING_MODEL:
+                    logger.warning(
+                        f"Cache model mismatch: {cached.get('model')} vs {EMBEDDING_MODEL}, re-embedding"
+                    )
 
         from openai import OpenAI
         client = OpenAI(api_key=OPENAI_API_KEY)
@@ -120,7 +127,7 @@ class DenseRetriever:
 
         results = []
         for score, idx in zip(scores[0], indices[0]):
-            if idx < len(self.section_ids):
+            if 0 <= idx < len(self.section_ids):
                 results.append((self.section_ids[idx], float(score)))
 
         return results

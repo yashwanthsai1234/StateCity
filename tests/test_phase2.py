@@ -14,16 +14,15 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.knowledge_graph.concept_normalizer import (
+from src.knowledge_graph import (
     normalize_concept,
     normalize_triples,
     merge_near_duplicates,
+    KnowledgeGraphBuilder,
+    prefilter_sections,
 )
-from src.knowledge_graph.graph_builder import KnowledgeGraphBuilder
-from src.knowledge_graph.prefilter import prefilter_sections
-from src.parsers.municipal_parser import parse_municipal_code
-from src.parsers.bill_parser import parse_bill
-from src.workers.chunk_manager import split_into_chunks, write_chunks, merge_outputs, check_completion
+from src.parsers import parse_municipal_code, parse_bill
+from src.workers import split_into_chunks, write_chunks, merge_outputs, check_completion
 from config.settings import MUNICIPAL_CODE_PATH, BILL_PATH
 
 
@@ -91,7 +90,7 @@ def built_graph(sample_bill_triples, sample_code_triples):
 @pytest.mark.api
 @pytest.mark.skipif(not HAS_API_KEY, reason="ANTHROPIC_API_KEY not set")
 def test_t1_triple_extractor_bill_provision():
-    from src.knowledge_graph.triple_extractor import TripleExtractor
+    from src.knowledge_graph import TripleExtractor
 
     extractor = TripleExtractor()
     text = (
@@ -114,7 +113,7 @@ def test_t1_triple_extractor_bill_provision():
 @pytest.mark.api
 @pytest.mark.skipif(not HAS_API_KEY, reason="ANTHROPIC_API_KEY not set")
 def test_t2_triple_extractor_code_section():
-    from src.knowledge_graph.triple_extractor import TripleExtractor
+    from src.knowledge_graph import TripleExtractor
     from config.relations import LEGAL_RELATIONS
 
     extractor = TripleExtractor()
@@ -208,13 +207,13 @@ def test_t6_chunk_manager(tmp_path):
 @pytest.mark.api
 @pytest.mark.tmux
 @pytest.mark.skipif(not HAS_API_KEY, reason="ANTHROPIC_API_KEY not set")
-def test_t7_orchestrator_tmux():
+def test_t7_orchestrator_tmux(tmp_path):
     """Full tmux lifecycle with real Haiku calls. Expensive test."""
     import shutil
     if not shutil.which("tmux"):
         pytest.skip("tmux not installed")
 
-    from src.workers.orchestrator import run_extraction
+    from src.workers import run_extraction
 
     texts = [
         {
@@ -227,13 +226,8 @@ def test_t7_orchestrator_tmux():
         },
     ]
 
-    chunks_dir = Path("/tmp/legislaide_test_chunks")
-    output_dir = Path("/tmp/legislaide_test_output")
-
-    # Clean up any previous test artifacts
-    for d in [chunks_dir, output_dir]:
-        if d.exists():
-            shutil.rmtree(d)
+    chunks_dir = tmp_path / "legislaide_test_chunks"
+    output_dir = tmp_path / "legislaide_test_output"
 
     results = run_extraction(
         texts, chunks_dir, output_dir,

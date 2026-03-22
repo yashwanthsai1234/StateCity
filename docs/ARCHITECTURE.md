@@ -1605,7 +1605,7 @@ computes all metrics:
  │   ├── evaluate.py                # Computes precision, recall, F1, confusion matrix
  │   └── ablation_runner.py         # Runs pipeline with components disabled
  │
- └── data/output/report/
+ └── results/
      └── compliance_report.json     # Pipeline output to evaluate against
 ```
 

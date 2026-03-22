@@ -7,7 +7,7 @@ from typing import List, Tuple, Optional
 import networkx as nx
 
 from config.relations import LEGAL_RELATIONS
-from src.knowledge_graph.concept_normalizer import normalize_triples, merge_near_duplicates
+from .concept_normalizer import normalize_triples, merge_near_duplicates
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +18,7 @@ class KnowledgeGraphBuilder:
     """Constructs a directed knowledge graph from legal triples."""
 
     def __init__(self):
-        self.graph = nx.DiGraph()
+        self.graph = nx.MultiDiGraph()
 
     def add_triples(
         self,
@@ -50,30 +50,6 @@ class KnowledgeGraphBuilder:
             # Add source node
             if not self.graph.has_node(subj):
                 self.graph.add_node(subj, node_type="source", source_type=source_type)
-
-            # Add concept node
-            if not self.graph.has_node(obj):
-                self.graph.add_node(obj, node_type="concept")
-
-            # Add typed edge
-            self.graph.add_edge(subj, rel, obj, type=rel)
-            # NetworkX doesn't support 3-arg add_edge like that — fix:
-            # We use (source, concept) as edge with 'type' attribute
-            # Remove the wrong call above and do it right:
-
-        # Re-do properly (clear the wrong edges)
-        self.graph.clear()
-        self._build_graph(triples, source_type)
-
-    def _build_graph(self, triples: List[Triple], source_type: str):
-        """Internal: properly build the graph from triples."""
-        for subj, rel, obj in triples:
-            if rel not in LEGAL_RELATIONS:
-                continue
-
-            # Add source node
-            if not self.graph.has_node(subj):
-                self.graph.add_node(subj, node_type="source", source_type=source_type)
             elif self.graph.nodes[subj].get("source_type") == "unknown":
                 self.graph.nodes[subj]["source_type"] = source_type
 
@@ -82,15 +58,14 @@ class KnowledgeGraphBuilder:
                 self.graph.add_node(obj, node_type="concept")
 
             # Add directed edge: source → concept
-            # Use a composite key to allow multiple relations between same pair
-            self.graph.add_edge(subj, obj, key=rel, type=rel)
+            self.graph.add_edge(subj, obj, key=f"{subj}_{rel}_{obj}", type=rel)
 
     def build(
         self,
         bill_triples: List[Triple],
         code_triples: List[Triple],
         merge_duplicates: bool = True,
-    ) -> nx.DiGraph:
+    ) -> nx.MultiDiGraph:
         """
         Build complete graph from bill and code triples.
 

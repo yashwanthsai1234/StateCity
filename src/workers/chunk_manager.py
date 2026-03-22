@@ -53,9 +53,21 @@ def merge_outputs(output_dir: Path) -> List[dict]:
 
 
 def check_completion(output_dir: Path, num_workers: int) -> bool:
-    """Check if all workers have written DONE sentinels."""
+    """Check if all workers have written DONE sentinels (success or error)."""
     for i in range(num_workers):
         sentinel = output_dir / f"worker_{i:03d}.done"
         if not sentinel.exists():
             return False
     return True
+
+
+def check_worker_errors(output_dir: Path, num_workers: int) -> List[int]:
+    """Return list of worker IDs whose sentinels indicate errors."""
+    failed = []
+    for i in range(num_workers):
+        sentinel = output_dir / f"worker_{i:03d}.done"
+        if sentinel.exists():
+            content = sentinel.read_text().strip()
+            if content.startswith("error"):
+                failed.append(i)
+    return failed

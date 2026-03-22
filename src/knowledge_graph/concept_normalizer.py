@@ -1,19 +1,27 @@
 """Normalize concept nodes to reduce duplication in the knowledge graph."""
 
+import logging
 import re
 from typing import Dict, List, Tuple
 
 from config.relations import CONCEPT_SYNONYMS
 
+logger = logging.getLogger(__name__)
+
 Triple = Tuple[str, str, str]
+
+# Pre-compiled regex patterns for normalization
+_RE_NON_ALNUM = re.compile(r'[^a-z0-9\s_:]')
+_RE_WHITESPACE = re.compile(r'\s+')
+_RE_MULTI_UNDERSCORE = re.compile(r'_+')
 
 
 def _to_snake_case(text: str) -> str:
     """Convert arbitrary text to a normalized snake_case concept key."""
     text = text.lower().strip()
-    text = re.sub(r'[^a-z0-9\s_:]', '', text)
-    text = re.sub(r'\s+', '_', text)
-    text = re.sub(r'_+', '_', text)
+    text = _RE_NON_ALNUM.sub('', text)
+    text = _RE_WHITESPACE.sub('_', text)
+    text = _RE_MULTI_UNDERSCORE.sub('_', text)
     return text.strip('_')
 
 
@@ -64,7 +72,10 @@ def merge_near_duplicates(
     try:
         from Levenshtein import distance as lev_distance
     except ImportError:
-        # Fallback: no merging if Levenshtein not installed
+        logger.warning(
+            "Levenshtein not installed — skipping near-duplicate merging. "
+            "Install with: pip install Levenshtein"
+        )
         return {c: c for c in concepts}
 
     # Sort by length — shorter is more likely the canonical form

@@ -12,9 +12,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.knowledge_graph.graph_builder import KnowledgeGraphBuilder
-from src.knowledge_graph.conflict_detector import detect_conflicts
-from src.classification.prompts import build_nli_prompt, format_triples
+from src.knowledge_graph import KnowledgeGraphBuilder, detect_conflicts
+from src.classification import build_nli_prompt, format_triples
 from config.settings import CLASSIFICATION_LABELS
 
 HAS_API_KEY = bool(os.getenv("ANTHROPIC_API_KEY"))
@@ -122,7 +121,7 @@ def test_t3_caps_at_comparison(sample_graph):
 @pytest.mark.api
 @pytest.mark.skipif(not HAS_API_KEY, reason="ANTHROPIC_API_KEY not set")
 def test_t4_nli_classifier_fee_conflict(fee_conflict_pair, sample_graph):
-    from src.classification.nli_classifier import NLIClassifier
+    from src.classification import NLIClassifier
 
     # Annotate the pair with conflict detector
     annotated = detect_conflicts(sample_graph.graph, [fee_conflict_pair])
@@ -141,7 +140,7 @@ def test_t4_nli_classifier_fee_conflict(fee_conflict_pair, sample_graph):
 @pytest.mark.api
 @pytest.mark.skipif(not HAS_API_KEY, reason="ANTHROPIC_API_KEY not set")
 def test_t5_verdict_fields(fee_conflict_pair, sample_graph):
-    from src.classification.nli_classifier import NLIClassifier
+    from src.classification import NLIClassifier
 
     annotated = detect_conflicts(sample_graph.graph, [fee_conflict_pair])
     classifier = NLIClassifier()
@@ -224,7 +223,7 @@ def test_t9_batch_annotation(sample_graph):
 @pytest.mark.api
 @pytest.mark.skipif(not HAS_API_KEY, reason="ANTHROPIC_API_KEY not set")
 def test_t10_reasoning_quality(fee_conflict_pair, sample_graph):
-    from src.classification.nli_classifier import NLIClassifier
+    from src.classification import NLIClassifier
 
     annotated = detect_conflicts(sample_graph.graph, [fee_conflict_pair])
     classifier = NLIClassifier()
