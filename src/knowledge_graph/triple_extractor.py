@@ -1,13 +1,20 @@
 """Extract (subject, relation, object) triples from legal text via Claude Haiku."""
 
+import asyncio
 import json
 import time
 import logging
-from typing import List, Tuple, Optional
+from typing import Dict, List, Tuple
 
-from anthropic import Anthropic
+from anthropic import Anthropic, AsyncAnthropic
 
-from config.settings import ANTHROPIC_API_KEY, HAIKU_MODEL, HAIKU_MAX_TOKENS, HAIKU_TEMPERATURE
+from config.settings import (
+    ANTHROPIC_API_KEY,
+    HAIKU_MODEL,
+    HAIKU_MAX_TOKENS,
+    HAIKU_TEMPERATURE,
+    NLI_BATCH_CONCURRENCY,
+)
 from config.relations import LEGAL_RELATIONS
 
 logger = logging.getLogger(__name__)
@@ -43,13 +50,15 @@ class TripleExtractor:
     """Extracts legal triples from text using Claude Haiku."""
 
     def __init__(self, api_key: str = None):
-        self.client = Anthropic(api_key=api_key or ANTHROPIC_API_KEY)
+        key = api_key or ANTHROPIC_API_KEY
+        self.client = Anthropic(api_key=key)
+        self.async_client = AsyncAnthropic(api_key=key)
         self.model = HAIKU_MODEL
         self.max_retries = 3
 
     def extract(self, text: str, source_id: str) -> List[Triple]:
         """
-        Extract triples from a single legal text.
+        Extract triples from a single legal text (synchronous).
 
         Returns list of (subject, relation, object) tuples.
         Invalid triples (unknown relations) are dropped.
@@ -78,6 +87,37 @@ class TripleExtractor:
                 else:
                     logger.error(f"All retries failed for {source_id}: {e}")
                     return []
+
+    async def _extract_async(
+        self, text: str, source_id: str, semaphore: asyncio.Semaphore
+    ) -> Dict:
+        """Extract triples from a single text asynchronously."""
+        prompt = EXTRACTION_PROMPT.format(text=text, source_id=source_id)
+
+        async with semaphore:
+            for attempt in range(self.max_retries):
+                try:
+                    response = await self.async_client.messages.create(
+                        model=self.model,
+                        max_tokens=HAIKU_MAX_TOKENS,
+                        temperature=HAIKU_TEMPERATURE,
+                        messages=[{"role": "user", "content": prompt}],
+                    )
+                    raw = response.content[0].text.strip()
+                    triples = self._parse_response(raw, source_id)
+                    return {"source_id": source_id, "triples": triples}
+
+                except Exception as e:
+                    wait = 2 ** attempt
+                    logger.warning(
+                        f"Haiku API error on attempt {attempt + 1}/{self.max_retries} "
+                        f"for {source_id}: {e}. Retrying in {wait}s..."
+                    )
+                    if attempt < self.max_retries - 1:
+                        await asyncio.sleep(wait)
+                    else:
+                        logger.error(f"All retries failed for {source_id}: {e}")
+                        return {"source_id": source_id, "triples": []}
 
     def _parse_response(self, raw: str, source_id: str) -> List[Triple]:
         """Parse Haiku JSON response into validated triples."""
@@ -117,24 +157,32 @@ class TripleExtractor:
 
         return triples
 
-    def extract_batch(self, texts: List[dict], rate_limit_rpm: int = 50) -> List[dict]:
+    def extract_batch(
+        self,
+        texts: List[dict],
+        concurrency: int = NLI_BATCH_CONCURRENCY,
+    ) -> List[dict]:
         """
-        Extract triples from a batch of texts with rate limiting.
+        Extract triples from a batch of texts concurrently.
 
         Each item in texts: {"text": str, "source_id": str}
         Returns list of {"source_id": str, "triples": [(s, r, o), ...]}
+
+        Fires up to `concurrency` API calls in parallel, preserving
+        input order in the returned results list.
         """
-        results = []
-        delay = 60.0 / rate_limit_rpm
+        logger.info(
+            f"Extracting triples from {len(texts)} texts "
+            f"(concurrency={concurrency})"
+        )
 
-        for i, item in enumerate(texts):
-            triples = self.extract(item["text"], item["source_id"])
-            results.append({
-                "source_id": item["source_id"],
-                "triples": triples,
-            })
+        async def _run():
+            semaphore = asyncio.Semaphore(concurrency)
+            tasks = [
+                self._extract_async(item["text"], item["source_id"], semaphore)
+                for item in texts
+            ]
+            return await asyncio.gather(*tasks)
 
-            if i < len(texts) - 1:
-                time.sleep(delay)
-
-        return results
+        results = asyncio.run(_run())
+        return list(results)

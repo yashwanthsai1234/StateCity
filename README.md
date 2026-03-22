@@ -372,9 +372,9 @@ Three extraction methods were compared:
 
 | Method | Triples | Time | API Calls | Quality |
 |--------|---------|------|-----------|---------|
-| Pure LLM (Claude Haiku 4.5) | 8,424 | ~20 min | 1,082 | Richest, most specific |
-| Pure spaCy + Regex | 5,369 | 45 sec | 0 | Reliable but coarse |
-| Hybrid (spaCy + LLM gap-fill) | 5,972 | ~11 min | 78 | ~90% spaCy, marginal gain |
+| Pure LLM (Claude Haiku 4.5) | 8,424 | ~2-3 min | 1,082 | Richest, most specific |
+| Pure spaCy + Regex | 5,369 | ~45 sec | 0 | Reliable but coarse |
+| Hybrid (spaCy + LLM gap-fill) | 5,972 | ~1 min | 78 | ~90% spaCy, marginal gain |
 
 **Winner: Pure LLM** — produces the most specific and varied triples across all
 9 relation types. The spaCy approach misses complex relations (CAPS_AT, EXEMPTS,
