@@ -236,52 +236,95 @@ For a detailed walkthrough of a specific finding with the full prompt, see
 statecity/
 ├── main.py                        # Pipeline entry point (all 8 stages)
 ├── generate_readable_report.py    # JSON → Markdown report converter
+├── pyproject.toml                 # Package config + dependencies
+├── .env.example                   # Template for required API keys
+│
 ├── config/
+│   ├── __init__.py
 │   ├── settings.py                # Paths, API keys, model config, thresholds
 │   └── relations.py               # 9 legal relation types, opposing pairs, synonyms
+│
 ├── src/
+│   ├── __init__.py
 │   ├── parsers/
+│   │   ├── __init__.py            # Re-exports: parse_bill, parse_municipal_code, models
 │   │   ├── models.py              # BillProvision + MunicipalSection dataclasses
 │   │   ├── bill_parser.py         # SB 543 .txt → BillProvision objects
 │   │   └── municipal_parser.py    # Mountain View .xlsx → MunicipalSection objects
 │   ├── knowledge_graph/
+│   │   ├── __init__.py            # Re-exports: TripleExtractor, normalizer, builder, etc.
 │   │   ├── triple_extractor.py    # LLM-based (subject, relation, object) extraction
 │   │   ├── concept_normalizer.py  # snake_case + synonym + dedup normalization
 │   │   ├── graph_builder.py       # NetworkX MultiDiGraph construction
 │   │   ├── conflict_detector.py   # Structural conflict detection via KG patterns
 │   │   └── prefilter.py           # Keyword filter to reduce code sections
 │   ├── retrieval/
+│   │   ├── __init__.py            # Re-exports: BM25, Dense, KG retrievers, RRF, reranker
 │   │   ├── bm25_retriever.py      # BM25Okapi sparse text retrieval
 │   │   ├── dense_retriever.py     # OpenAI embeddings + FAISS cosine search
 │   │   ├── kg_retriever.py        # Graph walk: shared concept node traversal
 │   │   ├── rrf_fusion.py          # Reciprocal Rank Fusion (3 lists → 1)
 │   │   └── cross_encoder_reranker.py  # ms-marco-MiniLM reranking + graph boost
 │   ├── classification/
-│   │   ├── nli_classifier.py      # Claude Haiku NLI with chain-of-thought
+│   │   ├── __init__.py            # Re-exports: NLIClassifier, build_nli_prompt
+│   │   ├── nli_classifier.py      # Async batch Claude Haiku NLI with chain-of-thought
 │   │   └── prompts.py             # NLI prompt template
 │   ├── reporting/
+│   │   ├── __init__.py            # Re-exports: ReportGenerator
 │   │   └── report_generator.py    # Verdict → structured JSON report
 │   └── workers/
+│       ├── __init__.py            # Re-exports: chunk_manager, orchestrator, worker
 │       ├── orchestrator.py        # Parallel API call management
 │       ├── chunk_manager.py       # Batch chunking for rate-limited APIs
 │       └── worker.py              # Individual API worker
+│
+├── results/                       # Pipeline output + result reports
+│   ├── compliance_report.json     # Machine-readable report (120 findings)
+│   ├── compliance_report.md       # Human-readable report (1,273 lines)
+│   └── analysis.md                # Domain analysis with side-by-side text + reasoning
+│
 ├── data/
 │   ├── bills/sb543.txt            # Input: SB 543 bill text
 │   ├── municipal_code/*.xlsx      # Input: Mountain View Code of Ordinances
-│   └── output/                    # All pipeline outputs (see Results above)
-├── experimentation/               # Experiment 1: spaCy + regex extraction
+│   └── output/                    # Intermediate pipeline outputs (gitignored)
+│       ├── triples/               #   Extracted triples JSON
+│       ├── graph/                 #   kg.graphml
+│       ├── candidates/            #   Candidate pairs + verdicts
+│       └── embeddings_cache/      #   FAISS index cache
+│
+├── evaluation/
+│   ├── __init__.py
+│   ├── evaluate.py                # Precision, recall, F1, confusion matrix
+│   ├── ablation_runner.py         # Pipeline runs with components disabled
+│   └── gold_set.json              # 15-25 manually annotated pairs
+│
+├── experimentation/               # Experiment 1: Pure spaCy + regex extraction
 │   ├── spacy_extractor.py         # Rule-based triple extractor
 │   ├── run_extraction.py          # Runner
 │   ├── compare_triples.py         # LLM vs spaCy evaluation
 │   └── output/                    # spaCy triples + comparison report
+│
 ├── experimentation_2/             # Experiment 2: Hybrid (spaCy-first + LLM gap-fill)
-
+│   ├── __init__.py
 │   ├── hybrid_extractor.py        # Two-pass extractor
 │   ├── run_extraction.py          # Runner
 │   ├── compare_triples.py         # 3-way evaluation
 │   └── output/                    # Hybrid triples + comparison report
-├── docs/                          # All documentation (see below)
-└── pyproject.toml                 # Package config + dependencies
+│
+├── tests/
+│   ├── __init__.py
+│   ├── test_phase1.py             # Parse & structure tests
+│   ├── test_phase2.py             # Triple extraction + KG tests
+│   ├── test_phase3.py             # Retrieval + reranking tests
+│   ├── test_phase4.py             # Conflict detection + classification tests
+│   ├── test_phase5.py             # Report generation + evaluation tests
+│   └── test_system.py             # Full pipeline integration test
+│
+└── docs/                          # Documentation
+    ├── ARCHITECTURE.md            # System architecture overview
+    ├── dataflow.md                # Pipeline data flow
+    ├── future_plan.md             # 5 SOTA improvement methods
+    └── experimentation_plan.md    # spaCy experiment plan
 ```
 
 ---
@@ -340,31 +383,12 @@ including model distillation and schema-guided extraction.
 
 ---
 
-## Documentation
+## Results
 
-All documentation lives in [`docs/`](docs/):
+Pipeline output in [`results/`](results/):
 
 | File | Description |
 |------|-------------|
-| [`compliance_report.md`](results/compliance_report.md) | Human-readable compliance report (1,273 lines) — executive summary, all 31 hard conflicts with reasoning and remediation, soft conflicts, ambiguous findings, full compliance table |
+| [`compliance_report.json`](results/compliance_report.json) | Machine-readable report — 120 findings with classification, confidence, reasoning, remediation |
+| [`compliance_report.md`](results/compliance_report.md) | Human-readable report (1,273 lines) — executive summary, all 31 hard conflicts with reasoning and remediation, soft conflicts, ambiguous findings, full compliance table |
 | [`analysis.md`](results/analysis.md) | Domain analysis — raw bill provision text side-by-side with conflicting code section text and LLM reasoning for select findings |
-| [`ARCHITECTURE.md`](docs/ARCHITECTURE.md) | System architecture overview |
-| [`dataflow.md`](docs/dataflow.md) | Pipeline data flow documentation |
-| [`future_plan.md`](docs/future_plan.md) | 5 state-of-the-art methods for improving triple extraction (distillation, schema-guided, KGGen, router-based, fine-tuned models) |
-| [`experimentation_plan.md`](docs/experimentation_plan.md) | Plan for the spaCy + regex extraction experiment |
-
----
-
-## Known Limitations
-
-- **KG concept overlap is zero** — bill and code concept nodes use different
-  names (too verbose/specific), so the KG retrieval channel and structural
-  conflict pre-detection are non-functional. BM25 + Dense carry the retrieval
-  load. See `docs/future_plan.md` Method 4 (KGGen clustering) for the fix.
-- **HAIKU_MAX_TOKENS = 1024** — caused truncation in Stage 2 (5 bill sections
-  initially dropped) and Stage 7 (some reasoning truncated). Bill triples were
-  recovered via manual re-extraction at 4096 tokens.
-- **5 of 17 ambiguous findings** failed NLI classification due to API errors
-  and should be re-evaluated.
-- **No human-in-the-loop validation** — confidence scores are model-generated,
-  not calibrated against expert judgments.
